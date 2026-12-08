@@ -1,0 +1,106 @@
+{
+ "units": 1000.0,
+ "crash_mode": false,
+ "last_monthly": "2026-11",
+ "last_annual": null,
+ "dual_choice": "equity",
+ "nav": [
+  {
+   "date": "2026-12-08",
+   "nav": 100.0,
+   "total": 100000.0
+  }
+ ],
+ "flows": [
+  {
+   "date": "2026-12-08",
+   "amount": 100000.0,
+   "nav": 100.0
+  }
+ ],
+ "sleeves": {
+  "momentum": {
+   "cash": 50000.0,
+   "positions": {}
+  },
+  "vcp": {
+   "cash": 0.0,
+   "positions": {}
+  },
+  "dual": {
+   "cash": 50000.0,
+   "positions": {}
+  }
+ },
+ "vcp_pending": [],
+ "vcp_exit_flags": [],
+ "open_orders": [
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "BUY",
+   "sym": "CUPID",
+   "qty": 22,
+   "price": 445.75,
+   "stop": null,
+   "stop_ref": null,
+   "note": "new"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "BUY",
+   "sym": "SIGMAADV",
+   "qty": 9,
+   "price": 1055.5,
+   "stop": null,
+   "stop_ref": null,
+   "note": "new"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "BUY",
+   "sym": "TBZ",
+   "qty": 17,
+   "price": 566.3,
+   "stop": null,
+   "stop_ref": null,
+   "note": "new"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "BUY",
+   "sym": "KABRAEXTRU",
+   "qty": 12,
+   "price": 817.4,
+   "stop": null,
+   "stop_ref": null,
+   "note": "new"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "BUY",
+   "sym": "RAYMOND",
+   "qty": 7,
+   "price": 1410.75,
+   "stop": null,
+   "stop_ref": null,
+   "note": "new"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "dual",
+   "kind": "BUY",
+   "sym": "SETFNIF50",
+   "qty": 178,
+   "price": 280.3,
+   "stop": null,
+   "stop_ref": null,
+   "note": "Nifty/Gold \u2192 equity"
+  }
+ ],
+ "last_run": "2026-12-08"
+}
