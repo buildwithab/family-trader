@@ -1,0 +1,15 @@
+name: morning-watchdog
+on:
+  schedule:
+    - cron: "15 2 * * 2-6"    # 07:45 IST, Tue–Sat (checks the previous weekday's run)
+  workflow_dispatch: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+        run: python tsys/watchdog.py

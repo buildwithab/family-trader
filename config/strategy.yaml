@@ -1,0 +1,51 @@
+# Backend strategy parameters. Every value here was used in the 2007-2026 backtests.
+# Change only after re-running the backtest.
+
+universe:
+  min_median_turnover_rs: 30000000   # 60-day median daily turnover >= Rs 3 crore
+  min_price_rs: 30
+  min_history_days: 252
+
+momentum:
+  # relative strength = 0.4*3m + 0.2*6m + 0.2*9m + 0.2*12m returns (trading-day lookbacks)
+  lookbacks: [63, 126, 189, 252]
+  weights: [0.4, 0.2, 0.2, 0.2]
+  keep_rank_multiple: 2           # hold a stock while it ranks within 2x the target count (top 40 for 20)
+  stocks_by_sleeve_size:          # sleeve value (Rs) -> number of stocks
+    - [0, 5]
+    - [100000, 10]
+    - [200000, 20]
+  limit_buffer_pct: 0.5           # limit price = last close +0.5% for buys, -0.5% for sells
+
+vcp:
+  min_sleeve_rs: 100000           # below this the VCP share goes to dual momentum instead
+  risk_per_trade: 0.0125          # 1.25% of the VCP sleeve at risk per trade
+  max_position: 0.20              # max 20% of the VCP sleeve in one stock
+  max_positions: 8
+  max_stop_pct: 0.08              # stop never more than 8% below entry
+  min_stop_pct: 0.05
+  breakeven_at_r: 3               # move stop to entry +0.5% once price is 3x the risk above entry
+  base_depth_max: 0.35
+  tight_range_max: 0.10
+  volume_dry_up: 0.8
+  near_high_min: 0.90
+  max_gap_above_pivot: 0.05       # skip if it opens >5% above the trigger
+
+dual_momentum:
+  equity_index: "^NSEI"           # signal from the Nifty 50 index
+  gold_symbol: "GOLDBEES.NS"      # signal from the gold ETF
+  threshold: 0.03                 # 0.5*6m + 0.5*12m return of the best asset must exceed 3%
+  # what gets bought (set per member to avoid clashing with other holdings, e.g. a smallcase)
+  default_instruments:
+    equity: "SETFNIF50"
+    gold: "GOLDBEES"
+    cash: "LIQUIDBEES"
+
+crash_rule:
+  # Nifty month-end close below its 10-month average -> move half the momentum sleeve to dual momentum
+  sma_months: 10
+  momentum_cut: 0.5
+
+market_filter:
+  # VCP only takes new trades when Nifty is above its 200-day average
+  sma_days: 200

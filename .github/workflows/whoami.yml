@@ -1,0 +1,10 @@
+name: whoami (find Telegram chat IDs)
+on: workflow_dispatch
+jobs:
+  ids:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - env: {TELEGRAM_BOT_TOKEN: "${{ secrets.TELEGRAM_BOT_TOKEN }}"}
+        run: python -m tsys.whoami

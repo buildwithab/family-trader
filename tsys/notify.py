@@ -1,0 +1,90 @@
+"""Message rendering and delivery (Telegram + email). Without secrets, messages go to ./outbox/."""
+from __future__ import annotations
+import html, os, smtplib, ssl, logging
+from email.mime.text import MIMEText
+
+log = logging.getLogger(__name__)
+SLEEVE_NAME = {"momentum": "Momentum", "vcp": "Breakout (VCP)", "dual": "Nifty/Gold"}
+
+
+def _rs(x):
+    return f"₹{x:,.0f}"
+
+
+def render(member, D, val, nav, state, orders, msgs, info) -> str:
+    e = html.escape
+    L = [f"<b>{e(member['name'])} · {D:%a %d %b %Y}</b>"]
+    if member.get("mode", "paper") != "live":
+        L.append("📝 <b>PAPER RUN – do NOT place these orders.</b> Just check they make sense.")
+    L.append(f"Value {_rs(val['total'])} · NAV {nav:.2f}" + (" · 🔻 crash rule ON" if state.get("crash_mode") else ""))
+    mkt = [o for o in orders if o["kind"] in ("SELL", "BUY")]
+    gtt = [o for o in orders if o["kind"] == "GTT_BUY"]
+    stops = [o for o in orders if o["kind"] in ("GTT_STOP", "MODIFY_STOP")]
+    if not (mkt or gtt or stops):
+        L.append("\n✅ Nothing to do today.")
+    if mkt:
+        L.append("\n<b>1) Tomorrow 9:15 – Kite orders (CNC)</b>")
+        for o in sorted(mkt, key=lambda o: o["kind"] != "SELL"):  # sells first
+            px = f"limit {o['price']:.2f}" if o.get("price") else "MARKET at open"
+            L.append(f"{'🔴 SELL' if o['kind']=='SELL' else '🟢 BUY'} {e(o['sym'])} × {o['qty']} · {px} <i>({SLEEVE_NAME[o['sleeve']]}: {e(o['note'])})</i>")
+    if gtt:
+        L.append("\n<b>2) Tonight – set buy GTTs</b>")
+        for o in gtt:
+            L.append(f"⏫ {e(o['sym'])} × {o['qty']} · trigger {o['price']:.2f} · {e(o['note'])}\n    planned stop {o['stop']:.2f}")
+    if stops:
+        L.append("\n<b>3) Stop-loss GTTs</b>")
+        for o in stops:
+            verb = "SET" if o["kind"] == "GTT_STOP" else "MOVE"
+            L.append(f"🛡 {verb} stop {e(o['sym'])} × {o['qty']} · trigger {o['price']:.2f} (limit 1% below) · {e(o['note'])}")
+    if msgs:
+        L.append("\n<b>Notes</b>")
+        L += [e(m) for m in msgs]
+    if info:
+        w = info["weights"]
+        L.append(f"\n<i>Month-end: Nifty/Gold → {info['dual_choice']} · split M/V/NG "
+                 f"{w['momentum']:.0%}/{w['vcp']:.0%}/{w['dual']:.0%} · {info['momentum_n']} momentum stocks</i>")
+    L.append("\nReply ✅ done / ❌ skipped once placed.")
+    return "\n".join(L)
+
+
+def send_telegram(token, chat_id, text):
+    import requests
+    for i in range(0, len(text), 3900):
+        r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
+                          json={"chat_id": chat_id, "text": text[i:i + 3900], "parse_mode": "HTML",
+                                "disable_web_page_preview": True}, timeout=30)
+        r.raise_for_status()
+
+
+def send_email(to, subject, text):
+    host, user, pw = os.environ.get("SMTP_HOST", "smtp.gmail.com"), os.environ.get("SMTP_USER"), os.environ.get("SMTP_PASS")
+    if not (user and pw and to):
+        raise RuntimeError("email not configured")
+    body = text.replace("<b>", "").replace("</b>", "").replace("<i>", "").replace("</i>", "")
+    msg = MIMEText(html.unescape(body), "plain", "utf-8")
+    msg["Subject"], msg["From"], msg["To"] = subject, user, to
+    with smtplib.SMTP_SSL(host, 465, context=ssl.create_default_context(), timeout=30) as s:
+        s.login(user, pw); s.send_message(msg)
+
+
+def deliver(member, text, dry_run=True):
+    """Send on every configured channel; one channel failing never blocks the other."""
+    os.makedirs("outbox", exist_ok=True)
+    with open(f"outbox/{member['id']}.txt", "w") as f:
+        f.write(text)
+    if dry_run:
+        return
+    sent = 0
+    tok = os.environ.get("TELEGRAM_BOT_TOKEN")
+    if tok and member.get("telegram_chat_id"):
+        try:
+            send_telegram(tok, member["telegram_chat_id"], text); sent += 1
+        except Exception as e:
+            log.error("telegram failed for %s: %s", member["id"], e)
+    if member.get("email"):
+        try:
+            send_email(member["email"], f"Trading actions – {member['name']}", text); sent += 1
+        except Exception as e:
+            log.error("email failed for %s: %s", member["id"], e)
+    if sent == 0:
+        raise RuntimeError(f"no channel delivered for {member['id']}")

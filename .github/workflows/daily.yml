@@ -1,0 +1,40 @@
+name: daily-signals
+on:
+  schedule:
+    - cron: "30 13 * * 1-5"   # 19:00 IST, Mon–Fri (GitHub can start up to ~30 min late)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: daily-signals
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - name: Run signals
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+        run: python -m tsys.run
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "signals-bot"
+          git config user.email "signals-bot@users.noreply.github.com"
+          git add state/
+          git diff --cached --quiet || git commit -m "state $(date -u +%F)"
+          git push
+      - name: Alert on failure
+        if: failure()
+        env:
+          TOK: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.ADMIN_CHAT_ID }}
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${TOK}/sendMessage" \
+            -d chat_id="${CHAT}" \
+            -d text="❗ Tonight's trading run FAILED (data or delivery problem). Do not act on old instructions. Details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
