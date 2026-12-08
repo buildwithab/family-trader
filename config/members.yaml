@@ -12,7 +12,7 @@ members:
     active: true
     mode: paper                      # paper = messages only for 4-6 weeks; switch to live when ready
     start_capital_rs: 100000
-    telegram_chat_id: []             # list: everyone who should get this account's messages
+    telegram_chat_id: [798019505]    # list: everyone who should get this account's messages (Aswin)
     email: []                        # list of personal emails to receive the same message
     instruments: {}                  # dual-momentum ETFs; defaults SETFNIF50 / GOLDBEES / LIQUIDBEES
     avoid_symbols: []                # anything already held in this account outside the system

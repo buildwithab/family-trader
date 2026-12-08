@@ -33,7 +33,7 @@ jobs:
         if: failure()
         env:
           TOK: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          CHAT: ${{ secrets.ADMIN_CHAT_ID }}
+          CHAT: ${{ secrets.ADMIN_CHAT_ID || '798019505' }}
         run: |
           curl -s -X POST "https://api.telegram.org/bot${TOK}/sendMessage" \
             -d chat_id="${CHAT}" \
