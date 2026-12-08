@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: "30 13 * * 1-5"   # 19:00 IST, Mon–Fri (GitHub can start up to ~30 min late)
   workflow_dispatch: {}
+  push:
+    paths: ["trigger/run-now.txt"]   # Claude can start a run by editing this file
 permissions:
   contents: write
 concurrency: daily-signals
