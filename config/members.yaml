@@ -13,9 +13,32 @@ members:
     mode: paper                      # paper = messages only for 4-6 weeks; switch to live when ready
     start_capital_rs: 100000
     telegram_chat_id: [798019505]    # list: everyone who should get this account's messages (Aswin)
-    email: []                        # list of personal emails to receive the same message
+    email: [aswinworkmail01@gmail.com] # list of personal emails to receive the same message
     instruments: {}                  # dual-momentum ETFs; defaults SETFNIF50 / GOLDBEES / LIQUIDBEES
-    avoid_symbols: []                # anything already held in this account outside the system
+    avoid_symbols: []                # stocks the system must never buy (none: OK to overlap with old holdings)
+    legacy_holdings:                 # stocks bought before the system (Kite holdings, 8 Dec 2026); reviewed every month-end
+      ADANIENT: 1
+      ADANIGREEN: 8
+      ADANIPORTS: 1
+      ASIANPAINT: 5
+      AXISBANK: 1
+      COLPAL: 1
+      DABUR: 1
+      HDFCAMC: 2
+      HDFCBANK: 24
+      HDFCLIFE: 1
+      HINDUNILVR: 6
+      INFY: 5
+      ITC: 30
+      ITCHOTELS: 3
+      KWIL: 6
+      LTF: 12
+      M&M: 5
+      MANAPPURAM: 2
+      PAYTM: 10
+      PFC: 2
+      PRIMO: 10
+      TCS: 5
 
   # Add later by copying the block above:
   # - id: brother       profile: aggressive

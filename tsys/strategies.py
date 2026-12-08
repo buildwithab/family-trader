@@ -102,3 +102,29 @@ def dual_momentum_choice(nifty: pd.Series, gold: pd.Series, cfg: dict) -> tuple[
         sc[k] = 0.5 * (me.iloc[-1] / me.iloc[-7] - 1) + 0.5 * (me.iloc[-1] / me.iloc[-13] - 1)
     best = max(sc, key=sc.get)
     return (best if sc[best] > cfg["dual_momentum"]["threshold"] else "cash"), sc
+
+
+def legacy_review(P: dict, I: dict, date, holdings: dict) -> list[dict]:
+    """Grade stocks held outside the system with the same yardsticks the system uses.
+    STRONG: in the top 30% by relative strength and above its 200-day average (what momentum would buy/keep)
+    WEAK:   bottom 40% by relative strength and below its 200-day average (what momentum would never hold)
+    OK:     everything in between."""
+    out = []
+    for sym, qty in (holdings or {}).items():
+        a = P["adj"].get(sym)
+        if a is None or a.loc[:date].dropna().empty:
+            out.append(dict(sym=sym, qty=qty, grade="NO DATA", rs=None, above200=None, price=None)); continue
+        px = float(a.loc[:date].dropna().iloc[-1])
+        rs = I["rs_pct"].loc[date].get(sym, float("nan"))
+        sma = I["sma200"].loc[date].get(sym, float("nan"))
+        above = bool(px > sma) if sma == sma else None
+        if rs != rs or above is None:
+            g = "TOO NEW"
+        elif rs >= 70 and above:
+            g = "STRONG"
+        elif rs < 40 and not above:
+            g = "WEAK"
+        else:
+            g = "OK"
+        out.append(dict(sym=sym, qty=qty, grade=g, rs=None if rs != rs else round(float(rs)), above200=above, price=px))
+    return out

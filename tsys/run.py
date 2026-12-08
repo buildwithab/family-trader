@@ -169,7 +169,8 @@ def monthly(L: Ledger, P, I, D, nifty, gold, cfg, profile, xprices, orders, msgs
     else:
         msgs.append(f"⚠️ No price for {want}; dual-momentum order skipped.")
     L.s["dual_choice"] = choice
-    return {"crash": crash, "dual_choice": choice, "dual_scores": sc, "weights": w, "momentum_n": n}
+    legacy = S.legacy_review(P, I, D, m.get("legacy_holdings"))
+    return {"crash": crash, "dual_choice": choice, "dual_scores": sc, "weights": w, "momentum_n": n, "legacy": legacy}
 
 
 # ---------------------------------------------------------------- VCP daily
@@ -229,6 +230,11 @@ def run(provider, today=None, dry_run=True, only=None, xprices_override=None, sa
         L = Ledger(m, os.path.join(ROOT, "state", f"{m['id']}.json"))
         profile = mem["profiles"][m["profile"]]
         msgs, orders, info = [], [], None
+        if L.s.get("last_run") == str(D.date()):   # already processed this trading day: never process twice
+            body = L.s.get("last_text") or "Today's signals were already sent earlier (nothing new). This is a delivery test."
+            notify.deliver(m, "🔁 Re-send for " + str(D.date()) + "\n\n" + body,
+                           dry_run=dry_run or not (m.get("telegram_chat_id") or m.get("email")))
+            continue
         if problems:
             msgs.append("❗ DATA PROBLEM – no new signals today:\n- " + "\n- ".join(problems))
         else:
@@ -264,6 +270,8 @@ def run(provider, today=None, dry_run=True, only=None, xprices_override=None, sa
         configured = m.get("telegram_chat_id") or m.get("email")
         notify.deliver(m, text, dry_run=dry_run or not configured)
         L.s["last_run"] = str(D.date())
+        if not problems:
+            L.s["last_text"] = text
         if save:
             L.save()
     return report

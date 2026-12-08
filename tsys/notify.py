@@ -43,6 +43,17 @@ def render(member, D, val, nav, state, orders, msgs, info) -> str:
         w = info["weights"]
         L.append(f"\n<i>Month-end: Nifty/Gold → {info['dual_choice']} · split M/V/NG "
                  f"{w['momentum']:.0%}/{w['vcp']:.0%}/{w['dual']:.0%} · {info['momentum_n']} momentum stocks</i>")
+    if info and info.get("legacy"):
+        lg = info["legacy"]
+        weak = [x for x in lg if x["grade"] == "WEAK"]
+        strong = [x for x in lg if x["grade"] == "STRONG"]
+        L.append("\n<b>Old holdings check (outside the system)</b>")
+        L.append(f"{len(strong)} strong · {sum(x['grade']=='OK' for x in lg)} ok · {len(weak)} weak")
+        if weak:
+            L.append("Weak (bottom 40% strength + below 200-day avg) – consider selling and adding the cash to the system:")
+            L += [f"  ⚠️ {e(x['sym'])} × {x['qty']} (≈₹{x['qty']*x['price']:,.0f}, strength {x['rs']})" for x in weak]
+        if strong:
+            L.append("Strong (would qualify for momentum): " + ", ".join(e(x["sym"]) for x in strong))
     L.append("\nReply ✅ done / ❌ skipped once placed.")
     return "\n".join(L)
 
