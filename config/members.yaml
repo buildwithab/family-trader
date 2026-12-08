@@ -1,23 +1,22 @@
-# One entry per person. Secrets (bot token, email password) never go here:
-# they live in GitHub Secrets. Telegram chat IDs are not secret but are filled in after setup.
+# One entry per Zerodha account. Secrets (bot token, email password) never go here:
+# they live in GitHub Secrets. Telegram chat IDs are not secret; fill them in after setup.
 
 profiles:
   aggressive:   {momentum: 0.50, vcp: 0.30, dual_momentum: 0.20}
   conservative: {momentum: 0.20, vcp: 0.40, dual_momentum: 0.40}
 
 members:
-  - id: aswin
-    name: Aswin
+  - id: aparna                       # runs in Aparna's Zerodha account
+    name: Aparna (Aswin manages)
     profile: aggressive
     active: true
-    mode: paper                      # paper = messages only, practise for 4-6 weeks; switch to live when ready
-    start_capital_rs: 1000000        # placeholder - set the real amount before going live
-    telegram_chat_id: null
-    email: null
-    instruments: {}                  # e.g. {equity: "HDFCNIFTY"} if your smallcase already holds SETFNIF50
-    avoid_symbols: []                # stocks/ETFs held elsewhere in the same account (e.g. smallcase)
+    mode: paper                      # paper = messages only for 4-6 weeks; switch to live when ready
+    start_capital_rs: 100000
+    telegram_chat_id: []             # list: everyone who should get this account's messages
+    email: []                        # list of personal emails to receive the same message
+    instruments: {}                  # dual-momentum ETFs; defaults SETFNIF50 / GOLDBEES / LIQUIDBEES
+    avoid_symbols: []                # anything already held in this account outside the system
 
   # Add later by copying the block above:
-  # - id: aparna        profile: aggressive
   # - id: brother       profile: aggressive
   # - id: dad           profile: conservative

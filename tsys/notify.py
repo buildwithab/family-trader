@@ -75,16 +75,17 @@ def deliver(member, text, dry_run=True):
     if dry_run:
         return
     sent = 0
+    as_list = lambda x: [] if not x else (x if isinstance(x, list) else [x])
     tok = os.environ.get("TELEGRAM_BOT_TOKEN")
-    if tok and member.get("telegram_chat_id"):
+    for cid in as_list(member.get("telegram_chat_id")):
         try:
-            send_telegram(tok, member["telegram_chat_id"], text); sent += 1
+            send_telegram(tok, cid, text); sent += 1
         except Exception as e:
-            log.error("telegram failed for %s: %s", member["id"], e)
-    if member.get("email"):
+            log.error("telegram failed for %s/%s: %s", member["id"], cid, e)
+    for to in as_list(member.get("email")):
         try:
-            send_email(member["email"], f"Trading actions – {member['name']}", text); sent += 1
+            send_email(to, f"Trading actions – {member['name']}", text); sent += 1
         except Exception as e:
-            log.error("email failed for %s: %s", member["id"], e)
+            log.error("email failed for %s/%s: %s", member["id"], to, e)
     if sent == 0:
         raise RuntimeError(f"no channel delivered for {member['id']}")

@@ -261,7 +261,8 @@ def run(provider, today=None, dry_run=True, only=None, xprices_override=None, sa
         todo = L.s.pop("todo", [])
         text = notify.render(m, D, val, nav, L.s, [o.__dict__ for o in orders] + todo, msgs, info)
         report["members"][m["id"]] = {"value": val, "orders": [o.__dict__ for o in orders] + todo, "text": text}
-        notify.deliver(m, text, dry_run=dry_run)
+        configured = m.get("telegram_chat_id") or m.get("email")
+        notify.deliver(m, text, dry_run=dry_run or not configured)
         L.s["last_run"] = str(D.date())
         if save:
             L.save()
