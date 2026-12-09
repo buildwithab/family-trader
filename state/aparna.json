@@ -9,6 +9,12 @@
    "date": "2026-12-08",
    "nav": 100.0,
    "total": 100000.0
+  },
+  {
+   "date": "2026-12-09",
+   "nav": 100.03027149631833,
+   "total": 100030.27149631834,
+   "nifty": 25963.349609375
   }
  ],
  "flows": [
@@ -20,16 +26,54 @@
  ],
  "sleeves": {
   "momentum": {
-   "cash": 50000.0,
-   "positions": {}
+   "cash": 1569.4531222167861,
+   "positions": {
+    "CUPID": {
+     "qty": 22,
+     "avg": 444.5328,
+     "date": "2026-12-09",
+     "last": 469.5
+    },
+    "SIGMAADV": {
+     "qty": 9,
+     "avg": 1056.7666,
+     "date": "2026-12-09",
+     "last": 1060.300048828125
+    },
+    "TBZ": {
+     "qty": 17,
+     "avg": 563.6756,
+     "date": "2026-12-09",
+     "last": 538.9500122070312
+    },
+    "KABRAEXTRU": {
+     "qty": 12,
+     "avg": 818.3307955566406,
+     "date": "2026-12-09",
+     "last": 839.2999877929688
+    },
+    "RAYMOND": {
+     "qty": 7,
+     "avg": 1391.0673044433595,
+     "date": "2026-12-09",
+     "last": 1351.9000244140625
+    }
+   }
   },
   "vcp": {
    "cash": 0.0,
    "positions": {}
   },
   "dual": {
-   "cash": 50000.0,
-   "positions": {}
+   "cash": 46.72791999999754,
+   "positions": {
+    "SETFNIF50": {
+     "qty": 178,
+     "avg": 280.63636,
+     "date": "2026-12-09",
+     "last": 280.0299987792969
+    }
+   }
   }
  },
  "vcp_pending": [],
@@ -37,70 +81,98 @@
  "open_orders": [
   {
    "member": "aparna",
-   "sleeve": "momentum",
-   "kind": "BUY",
-   "sym": "CUPID",
-   "qty": 22,
-   "price": 445.75,
+   "sleeve": "legacy",
+   "kind": "SELL",
+   "sym": "COLPAL",
+   "qty": 1,
+   "price": 1721.3,
    "stop": null,
    "stop_ref": null,
-   "note": "new"
+   "note": "weak old holding"
   },
   {
    "member": "aparna",
-   "sleeve": "momentum",
-   "kind": "BUY",
-   "sym": "SIGMAADV",
-   "qty": 9,
-   "price": 1055.5,
+   "sleeve": "legacy",
+   "kind": "SELL",
+   "sym": "DABUR",
+   "qty": 1,
+   "price": 400.35,
    "stop": null,
    "stop_ref": null,
-   "note": "new"
+   "note": "weak old holding"
   },
   {
    "member": "aparna",
-   "sleeve": "momentum",
-   "kind": "BUY",
-   "sym": "TBZ",
-   "qty": 17,
-   "price": 566.3,
+   "sleeve": "legacy",
+   "kind": "SELL",
+   "sym": "HDFCLIFE",
+   "qty": 1,
+   "price": 574.05,
    "stop": null,
    "stop_ref": null,
-   "note": "new"
+   "note": "weak old holding"
   },
   {
    "member": "aparna",
-   "sleeve": "momentum",
-   "kind": "BUY",
-   "sym": "KABRAEXTRU",
+   "sleeve": "legacy",
+   "kind": "SELL",
+   "sym": "LTF",
    "qty": 12,
-   "price": 817.4,
+   "price": 267.75,
    "stop": null,
    "stop_ref": null,
-   "note": "new"
+   "note": "weak old holding"
   },
   {
    "member": "aparna",
-   "sleeve": "momentum",
-   "kind": "BUY",
-   "sym": "RAYMOND",
-   "qty": 7,
-   "price": 1410.75,
+   "sleeve": "legacy",
+   "kind": "SELL",
+   "sym": "MANAPPURAM",
+   "qty": 2,
+   "price": 269.9,
    "stop": null,
    "stop_ref": null,
-   "note": "new"
+   "note": "weak old holding"
   },
   {
    "member": "aparna",
-   "sleeve": "dual",
-   "kind": "BUY",
-   "sym": "SETFNIF50",
-   "qty": 178,
-   "price": 280.3,
+   "sleeve": "legacy",
+   "kind": "SELL",
+   "sym": "PFC",
+   "qty": 2,
+   "price": 318.9,
    "stop": null,
    "stop_ref": null,
-   "note": "Nifty/Gold \u2192 equity"
+   "note": "weak old holding"
   }
  ],
- "last_run": "2026-12-08"
+ "last_run": "2026-12-09",
+ "legacy": {
+  "ADANIENT": 1,
+  "ADANIGREEN": 8,
+  "ADANIPORTS": 1,
+  "ASIANPAINT": 5,
+  "AXISBANK": 1,
+  "COLPAL": 1,
+  "DABUR": 1,
+  "HDFCAMC": 2,
+  "HDFCBANK": 24,
+  "HDFCLIFE": 1,
+  "HINDUNILVR": 6,
+  "INFY": 5,
+  "ITC": 30,
+  "ITCHOTELS": 3,
+  "KWIL": 6,
+  "LTF": 12,
+  "M&M": 5,
+  "MANAPPURAM": 2,
+  "PAYTM": 10,
+  "PFC": 2,
+  "PRIMO": 10,
+  "TCS": 5
+ },
+ "applied_deposits": [],
+ "deploy_queue": [],
+ "legacy_policy_seen": "sell_weak",
+ "last_text": "<b>Aparna \u00b7 Wed 09 Dec 2026</b>\n\ud83d\udcdd <b>PAPER RUN \u2013 do NOT place the system's orders.</b> Just check they make sense. (The <b>old holdings</b> sells below ARE real.)\nValue \u20b9100,030 \u00b7 NAV 100.03\n\n<b>\ud83e\uddf9 Old holdings \u2013 sell tomorrow 9:15 (real orders)</b>\n\ud83d\udd34 SELL COLPAL \u00d7 1 \u00b7 limit 1721.30 <i>(weak: bottom 40% strength and below its 200-day avg)</i>\n\ud83d\udd34 SELL DABUR \u00d7 1 \u00b7 limit 400.35 <i>(weak: bottom 40% strength and below its 200-day avg)</i>\n\ud83d\udd34 SELL HDFCLIFE \u00d7 1 \u00b7 limit 574.05 <i>(weak: bottom 40% strength and below its 200-day avg)</i>\n\ud83d\udd34 SELL LTF \u00d7 12 \u00b7 limit 267.75 <i>(weak: bottom 40% strength and below its 200-day avg)</i>\n\ud83d\udd34 SELL MANAPPURAM \u00d7 2 \u00b7 limit 269.90 <i>(weak: bottom 40% strength and below its 200-day avg)</i>\n\ud83d\udd34 SELL PFC \u00d7 2 \u00b7 limit 318.90 <i>(weak: bottom 40% strength and below its 200-day avg)</i>\n\n<b>Old holdings check (outside the system)</b>\n3 strong \u00b7 11 ok \u00b7 6 weak\nStrong (would qualify for momentum): ADANIPORTS, ITCHOTELS, PAYTM\n\n<b>\ud83d\udcf0 Market today</b>\n\u2022 Uday Kotak says India must replicate stock market success in trade and technology - CNBC TV18\n\u2022 Why is the Stock Market Up Today? Fall in Oil Prices and FII Buying Among Others are Driving Today\u2019s Market Rally\n\nTap \u2705 Done / \u274c Skipped below once handled."
 }
