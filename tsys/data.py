@@ -74,7 +74,10 @@ class YahooProvider:
         out = {}
         for s in syms:
             try:
-                out[s] = float(self.series(s + ".NS").iloc[-1])
+                ser = self.series(s + ".NS")
+                if date is not None:
+                    ser = ser.loc[: pd.Timestamp(date)]
+                out[s] = float(ser.iloc[-1])
             except Exception as e:
                 log.warning("no price for %s: %s", s, e)
         return out

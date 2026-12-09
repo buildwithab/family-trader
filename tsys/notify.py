@@ -74,8 +74,20 @@ def send_email(to, subject, text):
     body = text.replace("<b>", "").replace("</b>", "").replace("<i>", "").replace("</i>", "")
     msg = MIMEText(html.unescape(body), "plain", "utf-8")
     msg["Subject"], msg["From"], msg["To"] = subject, user, to
-    with smtplib.SMTP_SSL(host, 465, context=ssl.create_default_context(), timeout=30) as s:
-        s.login(user, pw); s.send_message(msg)
+    pw = pw.replace(" ", "")  # Google shows app passwords in groups of 4; spaces are not part of it
+    errors = []
+    try:
+        with smtplib.SMTP_SSL(host, 465, context=ssl.create_default_context(), timeout=30) as s:
+            s.login(user, pw); s.send_message(msg); return
+    except Exception as e:
+        errors.append(f"465/SSL: {type(e).__name__}: {e}")
+    try:
+        with smtplib.SMTP(host, 587, timeout=30) as s:
+            s.ehlo(); s.starttls(context=ssl.create_default_context()); s.ehlo()
+            s.login(user, pw); s.send_message(msg); return
+    except Exception as e:
+        errors.append(f"587/STARTTLS: {type(e).__name__}: {e}")
+    raise RuntimeError(" | ".join(errors))
 
 
 def deliver(member, text, dry_run=True):

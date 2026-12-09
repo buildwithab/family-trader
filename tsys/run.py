@@ -211,6 +211,14 @@ def vcp_daily(L: Ledger, P, I, D, nifty, cfg, orders, msgs):
 def run(provider, today=None, dry_run=True, only=None, xprices_override=None, save=True):
     cfg, mem = load_cfg()
     P = provider.stocks()
+    if today is None and isinstance(provider, YahooProvider):
+        # Never use an unfinished trading day: before 16:30 IST, drop today's partial bar.
+        now = pd.Timestamp.now(tz="Asia/Kolkata")
+        if now.hour * 60 + now.minute < 16 * 60 + 30:
+            today = (now.normalize() - pd.Timedelta(days=1)).tz_localize(None)
+            P = {k: v.loc[:today] for k, v in P.items()}
+            today = P["adj"].index[-1]
+            log.info("before market close: using last completed day %s", today.date())
     D = P["adj"].index[-1] if today is None else pd.Timestamp(today)
     P = {k: v.loc[:D] for k, v in P.items()}
     problems = health_check(P)
@@ -223,6 +231,7 @@ def run(provider, today=None, dry_run=True, only=None, xprices_override=None, sa
     for m in mem["members"]:
         inst |= set((m.get("instruments") or {}).values())
     xprices = xprices_override if xprices_override is not None else provider.etf_prices(sorted(inst), D)
+    xprices = {k: v for k, v in xprices.items() if v == v}
     is_me = next_weekday(D).month != D.month
     report = {"date": str(D.date()), "problems": problems, "members": {}}
     log.info("data date %s, %d stocks, problems: %s", D.date(), P['adj'].shape[1], problems or 'none')
