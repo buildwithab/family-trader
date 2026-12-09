@@ -10,7 +10,7 @@ import numpy as np, pandas as pd, yaml
 from . import strategies as S
 from .data import YahooProvider, PanelProvider, health_check
 from .portfolio import Ledger, Order, tick, SLEEVES
-from . import notify
+from . import notify, news as NEWS
 
 log = logging.getLogger("tsys")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -31,8 +31,11 @@ def next_weekday(d: pd.Timestamp) -> pd.Timestamp:
     return d
 
 
-def target_weights(profile: dict, crash: bool, vcp_too_small: bool, cfg) -> dict:
-    w = {"momentum": profile["momentum"], "vcp": profile["vcp"], "dual": profile["dual_momentum"]}
+def target_weights(profile: dict, crash: bool, vcp_too_small: bool, cfg, total: float = None) -> dict:
+    src = profile
+    if total is not None and profile.get("small") and total < profile.get("small_below_rs", 0):
+        src = profile["small"]                      # small accounts: no VCP, more momentum
+    w = {"momentum": src["momentum"], "vcp": src["vcp"], "dual": src["dual_momentum"]}
     if crash:
         cut = w["momentum"] * cfg["crash_rule"]["momentum_cut"]
         w["momentum"] -= cut; w["dual"] += cut
@@ -104,19 +107,26 @@ def settle(L: Ledger, P: dict, D, cfg, msgs: list):
 
 
 # ---------------------------------------------------------------- monthly / rebalance
-def monthly(L: Ledger, P, I, D, nifty, gold, cfg, profile, xprices, orders, msgs, rebalance_all: bool):
+def monthly(L: Ledger, P, I, D, nifty, gold, cfg, profile, xprices, orders, msgs, rebalance_all: bool,
+            month_end: bool = True, swap_momentum: bool = True):
+    """month_end: crash rule + Nifty/Gold choice (last trading day of the month).
+    swap_momentum: replace momentum stocks (first trading day on/after the 16th - tested best, see research/timing.py)."""
     m = L.m
-    crash = S.crash_rule_on(nifty, cfg)
-    if crash != L.s["crash_mode"]:
-        msgs.append(("🔻 CRASH RULE ON: Nifty below its 10-month average. Half of the momentum money moves to the Nifty/Gold part."
-                     if crash else "🟢 Crash rule OFF: Nifty back above its 10-month average. Momentum money restored."))
-        rebalance_all = True
-    L.s["crash_mode"] = crash
+    crash = L.s["crash_mode"]
+    if month_end:
+        crash = S.crash_rule_on(nifty, cfg)
+        if crash != L.s["crash_mode"]:
+            msgs.append(("🔻 CRASH RULE ON: Nifty below its 10-month average. Half of the momentum money moves to the Nifty/Gold part."
+                         if crash else "🟢 Crash rule OFF: Nifty back above its 10-month average. Momentum money restored."))
+            rebalance_all = True
+        L.s["crash_mode"] = crash
     close = P["adj"].loc[D]
     prices = {**close.dropna().to_dict(), **xprices}
     val = L.value(prices)
     vcp_small = val["total"] * profile["vcp"] < cfg["vcp"]["min_sleeve_rs"]
-    w = target_weights(profile, crash, vcp_small, cfg)
+    w = target_weights(profile, crash, vcp_small, cfg, val["total"])
+    if any(abs(val[k] / max(val["total"], 1) - w[k]) > 0.08 for k in SLEEVES):
+        rebalance_all = True                        # parts drifted >10 points from target (or the mix changed)
     if rebalance_all or L.s.pop("pending_deploy", False):
         # bookkeeping transfer between sleeves so each sleeve's value matches its target weight
         for k in SLEEVES:
@@ -128,7 +138,10 @@ def monthly(L: Ledger, P, I, D, nifty, gold, cfg, profile, xprices, orders, msgs
     V = val["momentum"]
     n = S.momentum_count(V, cfg)
     held = list(sl["positions"])
-    tg = S.momentum_targets(I, D, n, held, cfg, avoid=m.get("avoid_symbols", [])) if V > 0 else []
+    if swap_momentum:
+        tg = S.momentum_targets(I, D, n, held, cfg, avoid=m.get("avoid_symbols", [])) if V > 0 else []
+    else:
+        tg = held                                   # month-end: only resize existing momentum stocks if needed
     buf = cfg["momentum"]["limit_buffer_pct"] / 100
     per = V / n if n else 0
     for s in held:
@@ -151,7 +164,9 @@ def monthly(L: Ledger, P, I, D, nifty, gold, cfg, profile, xprices, orders, msgs
         else:
             msgs.append(f"Momentum: {s} costs more than one slot (₹{per:,.0f}); skipped.")
     # ---- dual momentum
-    choice, sc = S.dual_momentum_choice(nifty, gold, cfg)
+    if not month_end and not rebalance_all:
+        return {"crash": crash, "dual_choice": L.s.get("dual_choice"), "dual_scores": {}, "weights": w, "momentum_n": n, "legacy": []}
+    choice, sc = S.dual_momentum_choice(nifty, gold, cfg) if month_end or not L.s.get("dual_choice") else (L.s["dual_choice"], {})
     inst = {**cfg["dual_momentum"]["default_instruments"], **m.get("instruments", {})}
     want = inst[choice]
     dsl = L.s["sleeves"]["dual"]
@@ -169,7 +184,7 @@ def monthly(L: Ledger, P, I, D, nifty, gold, cfg, profile, xprices, orders, msgs
     else:
         msgs.append(f"⚠️ No price for {want}; dual-momentum order skipped.")
     L.s["dual_choice"] = choice
-    legacy = S.legacy_review(P, I, D, m.get("legacy_holdings"))
+    legacy = S.legacy_review(P, I, D, m.get("legacy_holdings")) if month_end else []
     return {"crash": crash, "dual_choice": choice, "dual_scores": sc, "weights": w, "momentum_n": n, "legacy": legacy}
 
 
@@ -233,6 +248,8 @@ def run(provider, today=None, dry_run=True, only=None, xprices_override=None, sa
     xprices = xprices_override if xprices_override is not None else provider.etf_prices(sorted(inst), D)
     xprices = {k: v for k, v in xprices.items() if v == v}
     is_me = next_weekday(D).month != D.month
+    heads = NEWS.headlines(2) if isinstance(provider, YahooProvider) else []
+    tip = NEWS.reminder(D.date())
     report = {"date": str(D.date()), "problems": problems, "members": {}}
     log.info("data date %s, %d stocks, problems: %s", D.date(), P['adj'].shape[1], problems or 'none')
     for m in mem["members"]:
@@ -250,8 +267,9 @@ def run(provider, today=None, dry_run=True, only=None, xprices_override=None, sa
         else:
             if L.s["units"] == 0:
                 close = P["adj"].loc[D]
-                L.deposit(float(m["start_capital_rs"]), str(D.date()), close.dropna().to_dict(),
-                          {"momentum": profile["momentum"], "vcp": profile["vcp"], "dual": profile["dual_momentum"]})
+                w0 = target_weights(profile, False, float(m["start_capital_rs"]) * profile["vcp"] < cfg["vcp"]["min_sleeve_rs"],
+                                    cfg, float(m["start_capital_rs"]))
+                L.deposit(float(m["start_capital_rs"]), str(D.date()), close.dropna().to_dict(), w0)
             settle(L, P, D, cfg, msgs)
             info = None
             prev = D.replace(day=1) - pd.Timedelta(days=1)
@@ -263,10 +281,23 @@ def run(provider, today=None, dry_run=True, only=None, xprices_override=None, sa
                 key = key_prev                     # catch-up (first run, or month-end was a holiday / run failed)
             else:
                 key = None
-            if key:
-                annual = key.endswith("-12") and L.s.get("last_annual") != key[:4]
-                info = monthly(L, P, I, D, nifty, gold, cfg, profile, xprices, orders, msgs, rebalance_all=annual)
-                L.s["last_monthly"] = key
+            # momentum stock swaps: first trading day on/after the 16th (catch up if that run was missed)
+            mday = cfg["momentum"].get("rebalance_day", 16)
+            lm = L.s.get("last_momentum")
+            if lm is None and L.s["last_monthly"] is not None:
+                lm = L.s["last_monthly"]            # accounts created before this rule existed
+            if D.day >= mday and lm != key_now:
+                mkey = key_now
+            elif lm is None or lm < key_prev:
+                mkey = key_prev if D.day < mday else key_now
+            else:
+                mkey = None
+            if key or mkey:
+                annual = bool(key) and key.endswith("-12") and L.s.get("last_annual") != key[:4]
+                info = monthly(L, P, I, D, nifty, gold, cfg, profile, xprices, orders, msgs, rebalance_all=annual,
+                               month_end=bool(key), swap_momentum=bool(mkey))
+                if key: L.s["last_monthly"] = key
+                if mkey: L.s["last_momentum"] = mkey
                 if annual: L.s["last_annual"] = key[:4]
             vcp_daily(L, P, I, D, nifty, cfg, orders, msgs)
             L.s["open_orders"] = L.s.get("open_orders", []) + [o.__dict__ for o in orders if o.kind in ("BUY", "SELL", "GTT_BUY")]
@@ -275,7 +306,7 @@ def run(provider, today=None, dry_run=True, only=None, xprices_override=None, sa
         nav = val["total"] / L.s["units"] if L.s["units"] else 100.0
         L.s["nav"].append({"date": str(D.date()), "nav": nav, "total": val["total"]})
         todo = L.s.pop("todo", [])
-        text = notify.render(m, D, val, nav, L.s, [o.__dict__ for o in orders] + todo, msgs, info)
+        text = notify.render(m, D, val, nav, L.s, [o.__dict__ for o in orders] + todo, msgs, info, news=heads, tip=tip)
         report["members"][m["id"]] = {"value": val, "orders": [o.__dict__ for o in orders] + todo, "text": text}
         configured = m.get("telegram_chat_id") or m.get("email")
         notify.deliver(m, text, dry_run=dry_run or not configured)

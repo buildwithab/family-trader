@@ -11,7 +11,7 @@ def _rs(x):
     return f"₹{x:,.0f}"
 
 
-def render(member, D, val, nav, state, orders, msgs, info) -> str:
+def render(member, D, val, nav, state, orders, msgs, info, news=None, tip=None) -> str:
     e = html.escape
     L = [f"<b>{e(member['name'])} · {D:%a %d %b %Y}</b>"]
     if member.get("mode", "paper") != "live":
@@ -54,7 +54,13 @@ def render(member, D, val, nav, state, orders, msgs, info) -> str:
             L += [f"  ⚠️ {e(x['sym'])} × {x['qty']} (≈₹{x['qty']*x['price']:,.0f}, strength {x['rs']})" for x in weak]
         if strong:
             L.append("Strong (would qualify for momentum): " + ", ".join(e(x["sym"]) for x in strong))
-    L.append("\nReply ✅ done / ❌ skipped once placed.")
+    if news:
+        L.append("\n<b>📰 Market today</b>")
+        L += [f"• {e(h)}" for h in news[:2]]
+    if tip and not (mkt or gtt or stops):
+        L.append(f"\n💡 {e(tip)}")
+    if mkt or gtt or stops:
+        L.append("\nReply ✅ done / ❌ skipped once placed.")
     return "\n".join(L)
 
 

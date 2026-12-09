@@ -6,12 +6,13 @@ orders itself** – everyone approves and places their own orders in their own Z
 
 | Part | What it does | How often you act |
 |---|---|---|
-| Momentum | Holds the strongest 5/10/20 stocks (by account size); keeps a stock while it stays in the top 2× | 1st trading day of the month, ~5–10 min |
+| Momentum | Holds the strongest 5/10/20 stocks (by account size); keeps a stock while it stays in the top 2× | Once a month, the first trading day on/after the 16th, ~5–10 min |
 | Breakout (VCP) | Minervini-style tight-base breakouts; buy GTT at the trigger, stop GTT 5–8% below | 1–2 evenings a week, ~1 min each |
 | Nifty/Gold | Holds whichever of a Nifty 50 ETF or GOLDBEES is stronger (else LIQUIDBEES) | ~2 switches a year |
 | Crash rule | Nifty month-end below its 10-month average → half the momentum money moves to Nifty/Gold | ~1–2 times a year |
 
-Profiles (Momentum / VCP / Nifty-Gold): **aggressive 50/30/20**, **conservative 20/40/40**.
+Profiles (Momentum / VCP / Nifty-Gold): **aggressive 50/30/20** (under ₹5L: **60/0/40**), **conservative 20/40/40**.
+Every message also carries 1–2 market headlines; on quiet days, a short process reminder.
 Backtest 2007–2026 (after tax, costs, survivorship-free data): aggressive ~16%/yr, worst fall −38%;
 conservative ~13%/yr, worst fall −23%. History, not a promise.
 
@@ -72,6 +73,14 @@ Run in `mode: paper` for 4–6 weeks. Compare the messages with what you'd expec
 - Exchange holidays: a month-end that falls on a holiday is processed on the next run.
 
 ## Research
+
+Dec 2026 stress test (`research/timing.py`, `regime.py`, `variants.py`, `options_test.py`):
+- Rebalance day: 10 days of the month × rolling 10-year windows 2007–2026 → mid-month (16th–25th) beat the 1st in both
+  periods; the 16th was chosen. Every-2-weeks trading did not help (same return, slightly deeper falls).
+- Crash signals (trend, 200-day, breadth, VIX) flag a ≥10% fall in the next 3 months only ~25–30% of the time
+  (vs 17% base rate). The trend rule is kept as insurance against long bear markets, not as a forecast.
+- Option selling (Nifty put spreads, covered calls, 2016–2026): ~4–5%/yr after tax at sane sizes → rejected.
+- 25+ mixes compared; small accounts: 10 stocks beat 5 (higher return, shallower falls).
 
 `research/` holds the backtest code (survivorship-free NSE data 2015–2026, Yahoo 2007–2015).
 `research/test_matches_backtest.py` proves the live code picks exactly what the backtest picked

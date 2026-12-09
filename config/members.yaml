@@ -2,7 +2,12 @@
 # they live in GitHub Secrets. Telegram chat IDs are not secret; fill them in after setup.
 
 profiles:
-  aggressive:   {momentum: 0.50, vcp: 0.30, dual_momentum: 0.20}
+  aggressive:
+    momentum: 0.50
+    vcp: 0.30
+    dual_momentum: 0.20
+    small_below_rs: 500000          # under Rs 5L: no VCP, 60% momentum / 40% Nifty-Gold
+    small: {momentum: 0.60, vcp: 0.0, dual_momentum: 0.40}
   conservative: {momentum: 0.20, vcp: 0.40, dual_momentum: 0.40}
 
 members:
