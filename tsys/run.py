@@ -321,6 +321,9 @@ def run(provider, today=None, dry_run=True, only=None, xprices_override=None, sa
         m = {**m, "deposits": list(m.get("deposits") or []) +
              [{"date": d["date"], "amount": d["amount"], "spread_months": d.get("spread_months", 1)}
               for d in tg_deposits if d.get("member") == m["id"]]}
+        if L.s.get("last_run") == str(D.date()) and os.environ.get("RUN_EVENT") == "schedule":
+            log.info("%s already done for %s (started earlier by hand); scheduled run stands down", m["id"], D.date())
+            continue
         if L.s.get("last_run") == str(D.date()):   # already processed this trading day: never process twice
             body = L.s.get("last_text") or "Today's signals were already sent earlier (nothing new). This is a delivery test."
             notify.deliver(m, "🔁 Re-send for " + str(D.date()) + "\n\n" + body,

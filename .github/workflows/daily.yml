@@ -22,6 +22,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          RUN_EVENT: ${{ github.event_name }}
         run: |
           set -o pipefail
           python -m tsys.run 2>&1 | tee run.log
