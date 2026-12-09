@@ -1,0 +1,5 @@
+run: 48256630722 event: push at Wed Dec  9 08:01:11 UTC 2026
+tokens set: telegram=true smtp_user=true smtp_pass=true
+INFO:tsys:data date 2026-12-09, 2611 stocks, problems: none
+INFO:tsys.notify:telegram sent to 798019505
+ERROR:tsys.notify:email failed for aparna/aswinworkmail01@gmail.com: Connection unexpectedly closed
