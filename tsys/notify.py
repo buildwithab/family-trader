@@ -11,7 +11,7 @@ def _rs(x):
     return f"₹{x:,.0f}"
 
 
-def render(member, D, val, nav, state, orders, msgs, info, news=None, tip=None) -> str:
+def render(member, D, val, nav, state, orders, msgs, info, news=None, tip=None, hub=False) -> str:
     e = html.escape
     L = [f"<b>{e(member['name'])} · {D:%a %d %b %Y}</b>"]
     if member.get("mode", "paper") != "live":
@@ -60,16 +60,21 @@ def render(member, D, val, nav, state, orders, msgs, info, news=None, tip=None) 
     if tip and not (mkt or gtt or stops):
         L.append(f"\n💡 {e(tip)}")
     if mkt or gtt or stops:
-        L.append("\nReply ✅ done / ❌ skipped once placed.")
+        L.append("\nTap ✅ Done / ❌ Skipped below once handled." if hub else "\nReply ✅ done / ❌ skipped once placed.")
     return "\n".join(L)
 
 
-def send_telegram(token, chat_id, text):
+def send_telegram(token, chat_id, text, buttons=None):
     import requests
-    for i in range(0, len(text), 3900):
-        r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
-                          json={"chat_id": chat_id, "text": text[i:i + 3900], "parse_mode": "HTML",
-                                "disable_web_page_preview": True}, timeout=30)
+    chunks = [text[i:i + 3900] for i in range(0, len(text), 3900)]
+    for n, chunk in enumerate(chunks):
+        body = {"chat_id": chat_id, "text": chunk, "parse_mode": "HTML", "disable_web_page_preview": True}
+        if buttons and n == len(chunks) - 1:
+            body["reply_markup"] = buttons
+        r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", json=body, timeout=30)
+        if not r.ok and "reply_markup" in body:   # never lose the message because of a button problem
+            log.warning("telegram rejected buttons (%s), sending without", r.text[:200])
+            body.pop("reply_markup"); r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", json=body, timeout=30)
         r.raise_for_status()
 
 
@@ -96,7 +101,7 @@ def send_email(to, subject, text):
     raise RuntimeError(" | ".join(errors))
 
 
-def deliver(member, text, dry_run=True):
+def deliver(member, text, dry_run=True, buttons=None):
     """Send on every configured channel; one channel failing never blocks the other."""
     os.makedirs("outbox", exist_ok=True)
     with open(f"outbox/{member['id']}.txt", "w") as f:
@@ -109,7 +114,7 @@ def deliver(member, text, dry_run=True):
     tok = os.environ.get("TELEGRAM_BOT_TOKEN")
     for cid in as_list(member.get("telegram_chat_id")):
         try:
-            send_telegram(tok, cid, text); sent += 1; log.info("telegram sent to %s", cid)
+            send_telegram(tok, cid, text, buttons); sent += 1; log.info("telegram sent to %s", cid)
         except Exception as e:
             log.error("telegram failed for %s/%s: %s", member["id"], cid, e)
     for to in as_list(member.get("email")):

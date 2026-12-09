@@ -1,0 +1,1 @@
+{ "name": "family-trader-hub", "private": true, "devDependencies": { "wrangler": "^4" } }

@@ -2,6 +2,8 @@
 import os, requests
 tok = os.environ["TELEGRAM_BOT_TOKEN"]
 r = requests.get(f"https://api.telegram.org/bot{tok}/getUpdates", timeout=30).json()
+if not r.get("ok"):
+    print("The bot now uses the Cloudflare hub: ask the person to send /id to the bot and it replies with their chat ID."); raise SystemExit
 seen = {}
 for u in r.get("result", []):
     m = u.get("message") or {}

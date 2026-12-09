@@ -10,7 +10,7 @@ import numpy as np, pandas as pd, yaml
 from . import strategies as S
 from .data import YahooProvider, PanelProvider, health_check
 from .portfolio import Ledger, Order, tick, SLEEVES
-from . import notify, news as NEWS
+from . import notify, news as NEWS, hub as HUB
 
 log = logging.getLogger("tsys")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -253,12 +253,18 @@ def run(provider, today=None, dry_run=True, only=None, xprices_override=None, sa
     heads = NEWS.headlines(2) if isinstance(provider, YahooProvider) else []
     tip = NEWS.reminder(D.date())
     report = {"date": str(D.date()), "problems": problems, "members": {}}
+    online = isinstance(provider, YahooProvider) and not dry_run
+    tg_deposits = HUB.inbox_deposits() if online else []      # money recorded with /add in Telegram
+    snaps = []
     log.info("data date %s, %d stocks, problems: %s", D.date(), P['adj'].shape[1], problems or 'none')
     for m in mem["members"]:
         if not m.get("active") or (only and m["id"] != only): continue
         L = Ledger(m, os.path.join(ROOT, "state", f"{m['id']}.json"))
         profile = mem["profiles"][m["profile"]]
         msgs, orders, info = [], [], None
+        m = {**m, "deposits": list(m.get("deposits") or []) +
+             [{"date": d["date"], "amount": d["amount"], "spread_months": d.get("spread_months", 1)}
+              for d in tg_deposits if d.get("member") == m["id"]]}
         if L.s.get("last_run") == str(D.date()):   # already processed this trading day: never process twice
             body = L.s.get("last_text") or "Today's signals were already sent earlier (nothing new). This is a delivery test."
             notify.deliver(m, "🔁 Re-send for " + str(D.date()) + "\n\n" + body,
@@ -336,15 +342,22 @@ def run(provider, today=None, dry_run=True, only=None, xprices_override=None, sa
         nav = val["total"] / L.s["units"] if L.s["units"] else 100.0
         L.s["nav"].append({"date": str(D.date()), "nav": nav, "total": val["total"]})
         todo = L.s.pop("todo", [])
-        text = notify.render(m, D, val, nav, L.s, [o.__dict__ for o in orders] + todo, msgs, info, news=heads, tip=tip)
-        report["members"][m["id"]] = {"value": val, "orders": [o.__dict__ for o in orders] + todo, "text": text}
+        all_orders = [o.__dict__ for o in orders] + todo
+        use_hub = online and bool(HUB.url())
+        text = notify.render(m, D, val, nav, L.s, all_orders, msgs, info, news=heads, tip=tip, hub=use_hub)
+        report["members"][m["id"]] = {"value": val, "orders": all_orders, "text": text}
         configured = m.get("telegram_chat_id") or m.get("email")
-        notify.deliver(m, text, dry_run=dry_run or not configured)
+        kb = HUB.buttons(m["id"], str(D.date()), bool(all_orders)) if use_hub else None
+        notify.deliver(m, text, dry_run=dry_run or not configured, buttons=kb)
+        if use_hub:
+            snaps.append(HUB.snapshot(m, L, D, val, nav, all_orders, text))
         L.s["last_run"] = str(D.date())
         if not problems:
             L.s["last_text"] = text
         if save:
             L.save()
+    if online and snaps:
+        HUB.push([HUB.member_meta(x) for x in mem["members"] if x.get("active")], snaps)
     return report
 
 

@@ -1,0 +1,67 @@
+name: deploy-hub (Cloudflare)
+on:
+  workflow_dispatch: {}
+  push:
+    paths: ["cloudflare/**", ".github/workflows/deploy-hub.yml"]
+permissions:
+  contents: write
+concurrency: deploy-hub
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: cloudflare}}
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - name: Check secrets
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::Add the CLOUDFLARE_API_TOKEN secret"; exit 1; }
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "::error::Add the CLOUDFLARE_ACCOUNT_ID secret"; exit 1; }
+      - run: npm install --no-audit --no-fund
+      - name: KV storage (create once)
+        run: |
+          ID=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/storage/kv/namespaces?per_page=100" \
+            | python3 -c "import sys,json;print(next((n['id'] for n in json.load(sys.stdin)['result'] if n['title']=='family-trader-hub'),''))")
+          if [ -z "$ID" ]; then
+            ID=$(curl -s -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "content-type: application/json" \
+              -d '{"title":"family-trader-hub"}' \
+              "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/storage/kv/namespaces" \
+              | python3 -c "import sys,json;print(json.load(sys.stdin)['result']['id'])")
+          fi
+          echo "KV id $ID"
+          sed -i "s/__KV_ID__/$ID/" wrangler.toml
+      - name: Deploy worker
+        run: |
+          npx wrangler deploy 2>&1 | tee deploy.log
+          URL=$(grep -oE 'https://[a-zA-Z0-9.-]+\.workers\.dev' deploy.log | head -1)
+          [ -n "$URL" ] || { echo "::error::No workers.dev URL. Open Cloudflare → Workers & Pages once to pick a workers.dev subdomain, then re-run."; exit 1; }
+          echo "URL=$URL" >> $GITHUB_ENV
+      - name: Worker secrets (derived from the bot token, nothing extra to manage)
+        run: |
+          h(){ printf '%s' "$1|$TELEGRAM_BOT_TOKEN" | sha256sum | cut -c1-$2; }
+          printf '%s' "$TELEGRAM_BOT_TOKEN" | npx wrangler secret put TELEGRAM_BOT_TOKEN
+          h hub 64 | npx wrangler secret put HUB_SECRET
+          h dash 20 | npx wrangler secret put DASH_KEY
+          h webhook 48 | npx wrangler secret put TG_WEBHOOK_SECRET
+          printf '%s' "$URL" | npx wrangler secret put HUB_URL
+      - name: Point Telegram at the worker
+        run: |
+          WH=$(printf '%s' "webhook|$TELEGRAM_BOT_TOKEN" | sha256sum | cut -c1-48)
+          curl -s "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setWebhook" \
+            -d url="$URL/tg" -d secret_token="$WH" -d 'allowed_updates=["message","callback_query"]' | tee /dev/stderr | grep -q '"ok":true'
+          curl -s "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setMyCommands" -H 'content-type: application/json' \
+            -d '{"commands":[{"command":"status","description":"Current value"},{"command":"add","description":"Record money added, e.g. /add 100000"},{"command":"withdraw","description":"Record a withdrawal"},{"command":"help","description":"How to use"}]}' >/dev/null
+          curl -s -o /dev/null -w "health %{http_code}\n" "$URL/health"
+      - name: Save hub address for the nightly run
+        working-directory: .
+        run: |
+          echo "$URL" > config/hub_url.txt
+          git config user.name "signals-bot"; git config user.email "signals-bot@users.noreply.github.com"
+          git add config/hub_url.txt
+          git diff --cached --quiet || { git commit -m "hub url"; git pull --rebase -q; git push; }
