@@ -1,5 +1,7 @@
-run: 48256630722 event: push at Wed Dec  9 08:01:11 UTC 2026
+run: 48257286629 event: push at Wed Dec  9 08:04:52 UTC 2026
 tokens set: telegram=true smtp_user=true smtp_pass=true
-INFO:tsys:data date 2026-12-09, 2611 stocks, problems: none
+INFO:yfinance:Failed to create TzCache, reason: Error creating TzCache folder: '/home/runner/.cache/py-yfinance' reason: [Errno 17] File exists: '/home/runner/.cache/py-yfinance'. TzCache will not be used. Tip: You can direct cache to use a different location with 'set_tz_cache_location(mylocation)'
+INFO:tsys:before market close: using last completed day 2026-12-08
+INFO:tsys:data date 2026-12-08, 2611 stocks, problems: ['only 29% of active stocks have a price for 2026-12-08']
 INFO:tsys.notify:telegram sent to 798019505
-ERROR:tsys.notify:email failed for aparna/aswinworkmail01@gmail.com: Connection unexpectedly closed
+ERROR:tsys.notify:email failed for aparna/aswinworkmail01@gmail.com: 465/SSL: SMTPServerDisconnected: Connection unexpectedly closed | 587/STARTTLS: SMTPServerDisconnected: Connection unexpectedly closed
