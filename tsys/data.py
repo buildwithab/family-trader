@@ -40,7 +40,9 @@ class YahooProvider:
         return pd.read_csv(self.universe_file)["symbol"].tolist()
 
     def stocks(self, symbols: list[str] | None = None, chunk: int = 150) -> dict:
-        import yfinance as yf
+        import tempfile, yfinance as yf
+        # a private cache folder avoids the 'database is locked' errors seen with parallel downloads
+        yf.set_tz_cache_location(tempfile.mkdtemp(prefix="yfcache"))
         symbols = symbols or self.universe()
         rows = []
         for i in range(0, len(symbols), chunk):
@@ -55,6 +57,13 @@ class YahooProvider:
                     time.sleep(5 * (attempt + 1))
             else:
                 continue
+            missing = [t for t in part if t not in d.columns.get_level_values(0) or d[t].dropna(how="all").empty]
+            if len(missing) > 0.2 * len(part):  # many failures in one chunk: retry those once, one by one is too slow
+                try:
+                    d2 = yf.download(missing, period=self.period, auto_adjust=True, group_by="ticker", threads=False, progress=False)
+                    d = pd.concat([d.drop(columns=[c for c in missing if c in d.columns.get_level_values(0)], level=0), d2], axis=1)
+                except Exception as e:
+                    log.warning("retry of %d symbols failed: %s", len(missing), e)
             for t in part:
                 if t not in d.columns.get_level_values(0):
                     continue
