@@ -7,7 +7,7 @@ profiles:
 
 members:
   - id: aparna                       # runs in Aparna's Zerodha account
-    name: Aparna (Aswin manages)
+    name: Aparna
     profile: aggressive
     active: true
     mode: paper                      # paper = messages only for 4-6 weeks; switch to live when ready
