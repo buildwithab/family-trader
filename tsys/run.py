@@ -127,7 +127,9 @@ def monthly(L: Ledger, P, I, D, nifty, gold, cfg, profile, xprices, orders, msgs
     w = target_weights(profile, crash, vcp_small, cfg, val["total"])
     if any(abs(val[k] / max(val["total"], 1) - w[k]) > 0.08 for k in SLEEVES):
         rebalance_all = True                        # parts drifted >10 points from target (or the mix changed)
-    if rebalance_all or L.s.pop("pending_deploy", False):
+    if L.s.pop("pending_deploy", False):
+        rebalance_all = True
+    if rebalance_all:
         # bookkeeping transfer between sleeves so each sleeve's value matches its target weight
         for k in SLEEVES:
             L.s["sleeves"][k]["cash"] += w[k] * val["total"] - val[k]
@@ -271,6 +273,32 @@ def run(provider, today=None, dry_run=True, only=None, xprices_override=None, sa
                                     cfg, float(m["start_capital_rs"]))
                 L.deposit(float(m["start_capital_rs"]), str(D.date()), close.dropna().to_dict(), w0)
             settle(L, P, D, cfg, msgs)
+            # ---- money added / withdrawn (config: members[].deposits)
+            done = set(L.s.setdefault("applied_deposits", []))
+            for dp in m.get("deposits") or []:
+                k = f"{dp['date']}|{dp['amount']}"
+                if k in done or pd.Timestamp(dp["date"]) > D:
+                    continue
+                parts = int(dp.get("spread_months", 1) or 1)
+                amt = float(dp["amount"])
+                for i in range(parts):
+                    L.s.setdefault("deploy_queue", []).append({"due": str((D + pd.DateOffset(months=i)).date()) if i else str(D.date()),
+                                                                "amount": amt / parts})
+                L.s["applied_deposits"].append(k)
+            queue, keep = L.s.get("deploy_queue", []), []
+            for q in queue:
+                if pd.Timestamp(q["due"]) <= D:
+                    close = P["adj"].loc[D]
+                    vnow = L.value({**close.dropna().to_dict(), **xprices})["total"]
+                    w0 = target_weights(profile, L.s["crash_mode"], (vnow + q["amount"]) * profile["vcp"] < cfg["vcp"]["min_sleeve_rs"],
+                                        cfg, vnow + q["amount"])
+                    L.deposit(q["amount"], str(D.date()), {**close.dropna().to_dict(), **xprices}, w0)
+                    L.s["deploy_swap"] = L.s.get("deploy_swap", False) or q["amount"] > 0
+                    msgs.append(("💰 Added ₹{:,.0f}: orders below put it to work.".format(q["amount"]) if q["amount"] > 0
+                                 else "🏧 Withdrawal of ₹{:,.0f}: sell orders below free up the cash.".format(-q["amount"])))
+                else:
+                    keep.append(q)
+            L.s["deploy_queue"] = keep
             info = None
             prev = D.replace(day=1) - pd.Timedelta(days=1)
             key_now, key_prev = f"{D.year}-{D.month:02d}", f"{prev.year}-{prev.month:02d}"
@@ -292,10 +320,12 @@ def run(provider, today=None, dry_run=True, only=None, xprices_override=None, sa
                 mkey = key_prev if D.day < mday else key_now
             else:
                 mkey = None
-            if key or mkey:
+            deploy = bool(L.s.get("pending_deploy"))
+            if key or mkey or deploy:
                 annual = bool(key) and key.endswith("-12") and L.s.get("last_annual") != key[:4]
-                info = monthly(L, P, I, D, nifty, gold, cfg, profile, xprices, orders, msgs, rebalance_all=annual,
-                               month_end=bool(key), swap_momentum=bool(mkey))
+                info = monthly(L, P, I, D, nifty, gold, cfg, profile, xprices, orders, msgs, rebalance_all=annual or deploy,
+                               month_end=bool(key), swap_momentum=bool(mkey) or (deploy and L.s.pop("deploy_swap", True)))
+                L.s.pop("deploy_swap", None)
                 if key: L.s["last_monthly"] = key
                 if mkey: L.s["last_momentum"] = mkey
                 if annual: L.s["last_annual"] = key[:4]

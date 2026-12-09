@@ -8,7 +8,12 @@ profiles:
     dual_momentum: 0.20
     small_below_rs: 500000          # under Rs 5L: no VCP, 60% momentum / 40% Nifty-Gold
     small: {momentum: 0.60, vcp: 0.0, dual_momentum: 0.40}
-  conservative: {momentum: 0.20, vcp: 0.40, dual_momentum: 0.40}
+  balanced:                         # optional for anyone who wants smaller falls (about -1%/yr vs aggressive)
+    momentum: 0.40
+    vcp: 0.30
+    dual_momentum: 0.30
+    small_below_rs: 500000
+    small: {momentum: 0.50, vcp: 0.0, dual_momentum: 0.50}
 
 members:
   - id: aparna                       # runs in Aparna's Zerodha account
@@ -17,6 +22,9 @@ members:
     active: true
     mode: paper                      # paper = messages only for 4-6 weeks; switch to live when ready
     start_capital_rs: 100000
+    kite_api_key: i42ivccmeo5elblq   # Kite developer app (Personal); public key, used by the one-tap order page
+    deposits: []                     # add money / withdraw: - {date: 2027-02-10, amount: 100000}
+                                     #   amount < 0 = withdrawal; optional spread_months: 3 to add in 3 monthly parts
     telegram_chat_id: [798019505]    # list: everyone who should get this account's messages (Aswin)
     email: [aswinworkmail01@gmail.com] # list of personal emails to receive the same message
     instruments: {}                  # dual-momentum ETFs; defaults SETFNIF50 / GOLDBEES / LIQUIDBEES
@@ -47,4 +55,4 @@ members:
 
   # Add later by copying the block above:
   # - id: brother       profile: aggressive
-  # - id: dad           profile: conservative
+  # - id: dad           profile: aggressive (or balanced)
