@@ -84,18 +84,19 @@ def deliver(member, text, dry_run=True):
     with open(f"outbox/{member['id']}.txt", "w") as f:
         f.write(text)
     if dry_run:
+        log.info("dry run for %s: message saved to outbox only", member["id"])
         return
     sent = 0
     as_list = lambda x: [] if not x else (x if isinstance(x, list) else [x])
     tok = os.environ.get("TELEGRAM_BOT_TOKEN")
     for cid in as_list(member.get("telegram_chat_id")):
         try:
-            send_telegram(tok, cid, text); sent += 1
+            send_telegram(tok, cid, text); sent += 1; log.info("telegram sent to %s", cid)
         except Exception as e:
             log.error("telegram failed for %s/%s: %s", member["id"], cid, e)
     for to in as_list(member.get("email")):
         try:
-            send_email(to, f"Trading actions – {member['name']}", text); sent += 1
+            send_email(to, f"Trading actions – {member['name']}", text); sent += 1; log.info("email sent to %s", to)
         except Exception as e:
             log.error("email failed for %s/%s: %s", member["id"], to, e)
     if sent == 0:

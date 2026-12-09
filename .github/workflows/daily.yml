@@ -22,13 +22,17 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
-        run: python -m tsys.run
+        run: |
+          set -o pipefail
+          python -m tsys.run 2>&1 | tee run.log
       - name: Save state
         if: always()
         run: |
           git config user.name "signals-bot"
           git config user.email "signals-bot@users.noreply.github.com"
-          git add state/
+          mkdir -p logs
+          { echo "run: ${{ github.run_id }} event: ${{ github.event_name }} at $(date -u)"; echo "tokens set: telegram=${{ secrets.TELEGRAM_BOT_TOKEN != '' }} smtp_user=${{ secrets.SMTP_USER != '' }} smtp_pass=${{ secrets.SMTP_PASS != '' }}"; tail -n 80 run.log 2>/dev/null; } > logs/last_run.txt
+          git add state/ logs/
           git diff --cached --quiet || git commit -m "state $(date -u +%F)"
           git push
       - name: Alert on failure

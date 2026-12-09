@@ -225,6 +225,7 @@ def run(provider, today=None, dry_run=True, only=None, xprices_override=None, sa
     xprices = xprices_override if xprices_override is not None else provider.etf_prices(sorted(inst), D)
     is_me = next_weekday(D).month != D.month
     report = {"date": str(D.date()), "problems": problems, "members": {}}
+    log.info("data date %s, %d stocks, problems: %s", D.date(), P['adj'].shape[1], problems or 'none')
     for m in mem["members"]:
         if not m.get("active") or (only and m["id"] != only): continue
         L = Ledger(m, os.path.join(ROOT, "state", f"{m['id']}.json"))
