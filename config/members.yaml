@@ -29,6 +29,7 @@ members:
     email: [aswinworkmail01@gmail.com] # list of personal emails to receive the same message
     instruments: {}                  # dual-momentum ETFs; defaults SETFNIF50 / GOLDBEES / LIQUIDBEES
     avoid_symbols: []                # stocks the system must never buy (none: OK to overlap with old holdings)
+    legacy_policy: sell_weak         # old holdings: sell_weak = weak ones get real SELL orders (now, then every month-end); flag = only report
     legacy_holdings:                 # stocks bought before the system (Kite holdings, 8 Dec 2026); reviewed every month-end
       ADANIENT: 1
       ADANIGREEN: 8
@@ -53,6 +54,20 @@ members:
       PRIMO: 10
       TCS: 5
 
-  # Add later by copying the block above:
+  - id: dad                          # Dad's own Zerodha account, his own money
+    name: Dad
+    profile: aggressive
+    active: false                    # switches on once his Telegram chat ID is filled in
+    mode: paper
+    start_capital_rs: 100000
+    kite_api_key: ""                 # his own Kite developer app later (only needed for the one-tap order page when live)
+    deposits: []
+    telegram_chat_id: []             # Dad sends /id to the bot; add the number here (add Aswin's 798019505 too if you want copies)
+    email: []
+    instruments: {}
+    avoid_symbols: []
+    legacy_policy: flag
+    legacy_holdings: {}
+
+  # Add later by copying a block above:
   # - id: brother       profile: aggressive
-  # - id: dad           profile: aggressive (or balanced)

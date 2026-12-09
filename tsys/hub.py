@@ -28,12 +28,13 @@ def _req(method, path, **kw):
     return r.json()
 
 
-def inbox_deposits():
-    if not url(): return []
+def inbox():
+    """{'deposits': [...], 'holdings': {member_id: {name, b64, date, at}}}"""
+    if not url(): return {}
     try:
-        return _req("GET", "/api/inbox").get("deposits", [])
+        return _req("GET", "/api/inbox")
     except Exception as e:
-        log.warning("hub inbox unavailable: %s", e); return []
+        log.warning("hub inbox unavailable: %s", e); return {}
 
 
 def push(members, snapshots):
@@ -65,7 +66,8 @@ def snapshot(m, L, D, val, nav, orders, text):
     return {"id": m["id"], "name": m["name"], "mode": m.get("mode", "paper"), "profile": m.get("profile"),
             "date": str(D.date()), "total": val["total"], "nav": nav, "crash_mode": bool(L.s.get("crash_mode")),
             "invested": sum(f["amount"] for f in L.s.get("flows", [])), "nav_series": L.s["nav"][-500:],
-            "sleeves": sl, "orders": orders, "text": text}
+            "sleeves": sl, "orders": orders, "text": text, "reports": L.s.get("reports", [])[-12:],
+            "legacy": L.s.get("legacy", {})}
 
 
 def member_meta(m):

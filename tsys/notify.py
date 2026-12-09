@@ -4,23 +4,30 @@ import html, os, smtplib, ssl, logging
 from email.mime.text import MIMEText
 
 log = logging.getLogger(__name__)
-SLEEVE_NAME = {"momentum": "Momentum", "vcp": "Breakout (VCP)", "dual": "Nifty/Gold"}
+SLEEVE_NAME = {"momentum": "Momentum", "vcp": "Breakout (VCP)", "dual": "Nifty/Gold", "legacy": "Old holding"}
 
 
 def _rs(x):
     return f"₹{x:,.0f}"
 
 
-def render(member, D, val, nav, state, orders, msgs, info, news=None, tip=None, hub=False) -> str:
+def render(member, D, val, nav, state, orders, msgs, info, news=None, tip=None, hub=False, legacy=None, report=None) -> str:
     e = html.escape
     L = [f"<b>{e(member['name'])} · {D:%a %d %b %Y}</b>"]
+    old_sells = [o for o in orders if o.get("sleeve") == "legacy"]
+    orders = [o for o in orders if o.get("sleeve") != "legacy"]
     if member.get("mode", "paper") != "live":
-        L.append("📝 <b>PAPER RUN – do NOT place these orders.</b> Just check they make sense.")
+        L.append("📝 <b>PAPER RUN – do NOT place the system's orders.</b> Just check they make sense."
+                 + (" (The <b>old holdings</b> sells below ARE real.)" if old_sells else ""))
     L.append(f"Value {_rs(val['total'])} · NAV {nav:.2f}" + (" · 🔻 crash rule ON" if state.get("crash_mode") else ""))
+    if old_sells:
+        L.append("\n<b>🧹 Old holdings – sell tomorrow 9:15 (real orders)</b>")
+        for o in old_sells:
+            L.append(f"🔴 SELL {e(o['sym'])} × {o['qty']} · limit {o['price']:.2f} <i>(weak: bottom 40% strength and below its 200-day avg)</i>")
     mkt = [o for o in orders if o["kind"] in ("SELL", "BUY")]
     gtt = [o for o in orders if o["kind"] == "GTT_BUY"]
     stops = [o for o in orders if o["kind"] in ("GTT_STOP", "MODIFY_STOP")]
-    if not (mkt or gtt or stops):
+    if not (mkt or gtt or stops or old_sells):
         L.append("\n✅ Nothing to do today.")
     if mkt:
         L.append("\n<b>1) Tomorrow 9:15 – Kite orders (CNC)</b>")
@@ -43,23 +50,25 @@ def render(member, D, val, nav, state, orders, msgs, info, news=None, tip=None, 
         w = info["weights"]
         L.append(f"\n<i>Month-end: Nifty/Gold → {info['dual_choice']} · split M/V/NG "
                  f"{w['momentum']:.0%}/{w['vcp']:.0%}/{w['dual']:.0%} · {info['momentum_n']} momentum stocks</i>")
-    if info and info.get("legacy"):
-        lg = info["legacy"]
+    if report:
+        L.append(report)
+    if legacy:
+        lg = legacy
         weak = [x for x in lg if x["grade"] == "WEAK"]
         strong = [x for x in lg if x["grade"] == "STRONG"]
         L.append("\n<b>Old holdings check (outside the system)</b>")
         L.append(f"{len(strong)} strong · {sum(x['grade']=='OK' for x in lg)} ok · {len(weak)} weak")
-        if weak:
-            L.append("Weak (bottom 40% strength + below 200-day avg) – consider selling and adding the cash to the system:")
+        if weak and not old_sells:
+            L.append("Weak (bottom 40% strength + below 200-day avg) – consider selling:")
             L += [f"  ⚠️ {e(x['sym'])} × {x['qty']} (≈₹{x['qty']*x['price']:,.0f}, strength {x['rs']})" for x in weak]
         if strong:
             L.append("Strong (would qualify for momentum): " + ", ".join(e(x["sym"]) for x in strong))
     if news:
         L.append("\n<b>📰 Market today</b>")
         L += [f"• {e(h)}" for h in news[:2]]
-    if tip and not (mkt or gtt or stops):
+    if tip and not (mkt or gtt or stops or old_sells):
         L.append(f"\n💡 {e(tip)}")
-    if mkt or gtt or stops:
+    if mkt or gtt or stops or old_sells:
         L.append("\nTap ✅ Done / ❌ Skipped below once handled." if hub else "\nReply ✅ done / ❌ skipped once placed.")
     return "\n".join(L)
 

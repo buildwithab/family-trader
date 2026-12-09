@@ -79,7 +79,12 @@ async function push(req, env) {
 
 async function inbox(req, env) {
   if (!authed(req, env)) return json({ error: "unauthorized" }, 401);
-  return json({ deposits: (await env.HUB.get("deposits", "json")) || [] });
+  const holdings = {};
+  for (const m of await members(env)) {
+    const h = await env.HUB.get(`holdings:${m.id}`, "json");
+    if (h) holdings[m.id] = h;
+  }
+  return json({ deposits: (await env.HUB.get("deposits", "json")) || [], holdings });
 }
 
 // ------------------------------------------------------------------ Telegram
@@ -118,9 +123,26 @@ async function telegram(req, env) {
   }
 
   const m = u.message;
-  if (!m?.text) return new Response("ok");
-  const chat = String(m.chat.id), text = m.text.trim();
+  if (!m) return new Response("ok");
+  const chat = String(m.chat.id), text = (m.text || "").trim();
   const reply = (t, extra = {}) => tg(env, "sendMessage", { chat_id: m.chat.id, text: t, parse_mode: "HTML", ...extra });
+  if (m.document) {
+    if (!allowed.has(chat)) return new Response("ok");
+    const mine = ms.filter((x) => (x.chat_ids || []).map(String).includes(chat));
+    const cap = (m.caption || "").trim().toLowerCase();
+    const who = mine.find((x) => cap.includes(x.id) || cap.includes(x.name.toLowerCase())) || (mine.length === 1 ? mine[0] : null);
+    const name = m.document.file_name || "holdings.csv";
+    if (!who) { await reply(`Whose holdings is this? Send it again with the name as the caption: ${mine.map((x) => x.id).join(" / ")}`); return new Response("ok"); }
+    if (!/\.(csv|xlsx|xls)$/i.test(name) || m.document.file_size > 2e6) { await reply("Send the holdings file from Kite (CSV or Excel, under 2 MB)."); return new Response("ok"); }
+    const f = await tg(env, "getFile", { file_id: m.document.file_id });
+    if (!f.ok) { await reply("Couldn't download that file, please send it again."); return new Response("ok"); }
+    const bin = new Uint8Array(await (await fetch(`https://api.telegram.org/file/bot${env.TELEGRAM_BOT_TOKEN}/${f.result.file_path}`)).arrayBuffer());
+    let b = ""; for (let i = 0; i < bin.length; i += 0x8000) b += String.fromCharCode(...bin.subarray(i, i + 0x8000));
+    await env.HUB.put(`holdings:${who.id}`, JSON.stringify({ name, b64: btoa(b), date: nowIST().slice(0, 10), at: nowIST() }));
+    await reply(`📎 Got ${esc(who.name)}'s holdings file. Tonight's run will check it against the system and fix any differences.`);
+    return new Response("ok");
+  }
+  if (!text) return new Response("ok");
   if (/^\/(id|start)\b/.test(text)) { await reply(`Your chat ID is <code>${chat}</code>.`); return new Response("ok"); }
   if (!allowed.has(chat)) return new Response("ok");
   const mine = ms.filter((x) => (x.chat_ids || []).map(String).includes(chat));
@@ -162,9 +184,15 @@ async function basket(url, env) {
   const m = ms.find((x) => x.id === id);
   const orders = (await env.HUB.get(`orders:${id}:${date}`, "json")) || [];
   if (!m) return new Response("unknown account", { status: 404 });
-  const mkt = orders.filter((o) => o.kind === "BUY" || o.kind === "SELL").sort((a, b) => (a.kind === "SELL" ? -1 : 1) - (b.kind === "SELL" ? -1 : 1));
-  const gtts = orders.filter((o) => !(o.kind === "BUY" || o.kind === "SELL"));
+  const old = orders.filter((o) => o.sleeve === "legacy");
+  const mkt = orders.filter((o) => o.sleeve !== "legacy" && (o.kind === "BUY" || o.kind === "SELL")).sort((a, b) => (a.kind === "SELL" ? -1 : 1) - (b.kind === "SELL" ? -1 : 1));
+  const gtts = orders.filter((o) => o.sleeve !== "legacy" && !(o.kind === "BUY" || o.kind === "SELL"));
   const live = m.mode === "live";
+  const toItem = (o) => ({
+    exchange: "NSE", tradingsymbol: o.sym, transaction_type: o.kind, quantity: o.qty, product: "CNC",
+    order_type: o.price ? "LIMIT" : "MARKET", tag: "famtrader", ...(o.price ? { price: o.price } : {}),
+  });
+  const oldItems = old.map(toItem);
   const items = mkt.map((o) => ({
     exchange: "NSE", tradingsymbol: o.sym, transaction_type: o.kind, quantity: o.qty, product: "CNC",
     order_type: o.price ? "LIMIT" : "MARKET", tag: "famtrader", ...(o.price ? { price: o.price } : {}),
@@ -175,16 +203,19 @@ async function basket(url, env) {
   const body = `<h1>${esc(m.name)} · orders for ${esc(date)}</h1>
 ${ack ? `<div class="card">Marked <b>${esc(ack.status)}</b> at ${esc(ack.at)}.</div>` : ""}
 ${!live ? `<div class="card"><b>📝 Paper mode.</b> Don't place these. The button stays off until the account is switched to live.</div>` : ""}
-<div class="card"><h2>Market orders (${mkt.length})</h2>${list || '<p class="mut">None today.</p>'}
+${old.length ? `<div class="card"><h2>🧹 Old holdings to sell (real)</h2>${old.map((o) => `<div class="row"><span class="dn">SELL <b>${esc(o.sym)}</b> × ${o.qty}</span><span class="mut">limit ${o.price.toFixed(2)}</span></div>`).join("")}
+<form id="fo" method="post" action="${KITE_BASKET}"><input type="hidden" name="api_key" value="${esc(m.kite_api_key || "")}"><input type="hidden" name="data" id="dataold">
+<button ${m.kite_api_key ? "" : "disabled"}>Open these sells in Kite</button></form><p class="mut">These are real even during the paper run.</p></div>` : ""}
+<div class="card"><h2>System orders (${mkt.length})</h2>${list || '<p class="mut">None today.</p>'}
 ${mkt.length ? `<form id="f" method="post" action="${KITE_BASKET}"><input type="hidden" name="api_key" value="${esc(m.kite_api_key || "")}"><input type="hidden" name="data" id="data">
 <button ${live && m.kite_api_key ? "" : "disabled"}>Open in Kite → review &amp; place</button></form>
 <p class="mut">Kite opens with these orders filled in. You log in (if asked) and confirm each one. Sells are listed first. Outside market hours they go in as AMO (after-market orders).</p>` : ""}</div>
 ${gtts.length ? `<div class="card"><h2>Set these yourself in Kite → GTT</h2>${glist}<p class="mut">Kite's one-tap basket can't create GTTs.</p></div>` : ""}
 <script>
-const items=${JSON.stringify(items)};
-const f=document.getElementById('f');
+const sets={f:[${JSON.stringify(items)},'data'],fo:[${JSON.stringify(oldItems)},'dataold']};
+for(const [id,[its,field]] of Object.entries(sets)){const f=document.getElementById(id);
 if(f)f.addEventListener('submit',()=>{const t=new Date(Date.now()+(330+new Date().getTimezoneOffset())*6e4),d=t.getDay(),mi=t.getHours()*60+t.getMinutes();
-const open=d>0&&d<6&&mi>=555&&mi<930;document.getElementById('data').value=JSON.stringify(items.map(o=>({...o,variety:open?'regular':'amo'})));});
+const open=d>0&&d<6&&mi>=555&&mi<930;document.getElementById(field).value=JSON.stringify(its.map(o=>({...o,variety:open?'regular':'amo'})));});}
 </script>`;
   return page(`${m.name} orders`, body);
 }
@@ -192,10 +223,20 @@ const open=d>0&&d<6&&mi>=555&&mi<930;document.getElementById('data').value=JSON.
 // ------------------------------------------------------------------ dashboard
 function spark(nav) {
   if (!nav || nav.length < 2) return "";
-  const v = nav.map((x) => x.nav), lo = Math.min(...v), hi = Math.max(...v), r = hi - lo || 1;
-  const pts = v.map((y, i) => `${(i / (v.length - 1)) * 300},${66 - ((y - lo) / r) * 60}`).join(" ");
-  const col = v[v.length - 1] >= v[0] ? "var(--up)" : "var(--dn)";
-  return `<svg viewBox="0 0 300 70" preserveAspectRatio="none"><polyline fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke" points="${pts}"/></svg>`;
+  const v = nav.map((x) => x.nav / nav[0].nav);
+  const n0 = nav.find((x) => x.nifty)?.nifty;
+  const nf = n0 ? nav.map((x) => (x.nifty ? x.nifty / n0 : null)) : [];
+  const all = v.concat(nf.filter((x) => x)), lo = Math.min(...all), hi = Math.max(...all), r = hi - lo || 1;
+  const line = (arr) => arr.map((y, i) => (y == null ? null : `${(i / (arr.length - 1)) * 300},${66 - ((y - lo) / r) * 60}`)).filter(Boolean).join(" ");
+  const col = v[v.length - 1] >= 1 ? "var(--up)" : "var(--dn)";
+  return `<svg viewBox="0 0 300 70" preserveAspectRatio="none">${nf.length ? `<polyline fill="none" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="4 3" vector-effect="non-scaling-stroke" points="${line(nf)}"/>` : ""}<polyline fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke" points="${line(v)}"/></svg>${nf.length ? '<div class="mut">solid: this account · dashed: Nifty 50</div>' : ""}`;
+}
+const pc = (x) => (x >= 0 ? "+" : "") + (x * 100).toFixed(1) + "%";
+function reports(rs) {
+  if (!rs || !rs.length) return "";
+  return `<details><summary>Monthly report cards</summary>${rs.slice(-12).reverse().map((r) =>
+    `<div class="row"><span>${esc(r.month)}</span><span><span class="${r.ret >= 0 ? "up" : "dn"}">${pc(r.ret)}</span> <span class="mut">Nifty ${pc(r.nifty)}</span></span></div>`).join("")}
+${(() => { const r = rs[rs.length - 1]; return `<div class="row mut"><span>since ${esc(r.start)}</span><span>${pc(r.since)} vs Nifty ${pc(r.nifty_since)}</span></div>`; })()}</details>`;
 }
 
 async function dashboard(url, env) {
@@ -224,6 +265,8 @@ ${spark(s.nav_series)}
 <div class="row"><span>Today</span><span>${acts ? `${acts} action${acts > 1 ? "s" : ""} · ${ack ? (ack.status === "done" ? "✅ done" : "❌ skipped") : "⏳ pending"}` : "nothing to do"}</span></div>
 ${acts ? `<a class="btn" href="/b/${encodeURIComponent(m.id)}/${s.date}?k=${env.DASH_KEY}">Open today's orders</a>` : ""}
 ${sleeves}
+${reports(s.reports)}
+${s.legacy && Object.keys(s.legacy).length ? `<details><summary>Old holdings (outside the system) · ${Object.keys(s.legacy).length}</summary>${Object.entries(s.legacy).map(([k, q]) => `<div class="row"><span>${esc(k)}</span><span class="mut">× ${q}</span></div>`).join("")}</details>` : ""}
 <details><summary>Last message</summary><pre>${esc((s.text || "").replace(/<[^>]+>/g, ""))}</pre></details></div>`);
   }
   if (ms.length > 1) html += `<div class="card"><div class="mut">All accounts</div><div class="big">${rs(fam)}</div></div>`;
