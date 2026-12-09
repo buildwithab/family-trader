@@ -34,7 +34,7 @@ jobs:
           { echo "run: ${{ github.run_id }} event: ${{ github.event_name }} at $(date -u)"; echo "tokens set: telegram=${{ secrets.TELEGRAM_BOT_TOKEN != '' }} smtp_user=${{ secrets.SMTP_USER != '' }} smtp_pass=${{ secrets.SMTP_PASS != '' }}"; tail -n 80 run.log 2>/dev/null; } > logs/last_run.txt
           git add state/ logs/
           git diff --cached --quiet || git commit -m "state $(date -u +%F)"
-          for i in 1 2 3; do git pull --rebase -q -X ours && git push && break; sleep 5; done
+          for i in 1 2 3; do git pull --rebase -q -X theirs && git push && break; sleep 5; done
       - name: Alert on failure
         if: failure()
         env:
