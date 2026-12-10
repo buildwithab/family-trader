@@ -131,5 +131,32 @@ def deliver(member, text, dry_run=True, buttons=None):
             send_email(to, f"Trading actions – {member['name']}", text); sent += 1; log.info("email sent to %s", to)
         except Exception as e:
             log.error("email failed for %s/%s: %s", member["id"], to, e)
+    if os.environ.get("CALLMEBOT_KEY") and os.environ.get("WHATSAPP_PHONE"):
+        try:
+            send_whatsapp_nudge(member, text, tok); log.info("whatsapp nudge sent")
+        except Exception as e:
+            log.error("whatsapp nudge failed: %s", e)
     if sent == 0:
         raise RuntimeError(f"no channel delivered for {member['id']}")
+
+
+def send_whatsapp_nudge(member, text, tg_token):
+    """Short heads-up on WhatsApp (CallMeBot: free, own number only, plain text, no buttons).
+    Deliberately carries no amounts, holdings or private links – only what kind of day it is and a link to the bot."""
+    import requests, urllib.parse
+    acts = sum(text.count(k) for k in ("🟢 BUY", "🔴 SELL", "GTT"))
+    if acts:
+        line = f"📈 {member['name']}: {acts} order{'s' if acts > 1 else ''} for tomorrow 9:15."
+    elif "DATA PROBLEM" in text:
+        line = f"⚠️ {member['name']}: data problem tonight, check Telegram."
+    else:
+        line = f"✅ {member['name']}: nothing to do today."
+    bot = ""
+    try:
+        bot = requests.get(f"https://api.telegram.org/bot{tg_token}/getMe", timeout=15).json()["result"]["username"]
+    except Exception:
+        pass
+    msg = line + (f"\nDetails and buttons: https://t.me/{bot}" if bot else "\nDetails and buttons in Telegram.")
+    r = requests.get("https://api.callmebot.com/whatsapp.php", timeout=30, params={
+        "phone": os.environ["WHATSAPP_PHONE"], "text": msg, "apikey": os.environ["CALLMEBOT_KEY"]})
+    r.raise_for_status()

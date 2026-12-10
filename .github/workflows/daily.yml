@@ -23,6 +23,8 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           RUN_EVENT: ${{ github.event_name }}
+          CALLMEBOT_KEY: ${{ secrets.CALLMEBOT_KEY }}
+          WHATSAPP_PHONE: ${{ secrets.WHATSAPP_PHONE }}
         run: |
           set -o pipefail
           python -m tsys.run 2>&1 | tee run.log
