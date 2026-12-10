@@ -1,4 +1,11 @@
-run: 48333083721 event: schedule at Wed Dec  9 15:13:33 UTC 2026
+run: 48577654950 event: schedule at Thu Dec 10 15:17:42 UTC 2026
 tokens set: telegram=true smtp_user=true smtp_pass=true
-INFO:tsys:data date 2026-12-09, 2611 stocks, problems: none
-INFO:tsys:aparna already done for 2026-12-09 (started earlier by hand); scheduled run stands down
+ERROR:yfinance:HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: SKCIL.NS"}}}
+ERROR:yfinance:$SKCIL.NS: No data found, symbol may be delisted
+ERROR:yfinance:
+1 Failed download:
+ERROR:yfinance:['SKCIL.NS']: No data found, symbol may be delisted
+INFO:tsys:data date 2026-12-10, 2612 stocks, problems: none
+INFO:tsys.notify:telegram sent to 798019505
+INFO:tsys.notify:email sent to aswinworkmail01@gmail.com
+INFO:tsys.hub:hub updated

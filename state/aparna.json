@@ -15,6 +15,12 @@
    "nav": 100.03027149631833,
    "total": 100030.27149631834,
    "nifty": 25963.349609375
+  },
+  {
+   "date": "2026-12-10",
+   "nav": 98.83041083958005,
+   "total": 98830.41083958006,
+   "nifty": 25719.44921875
   }
  ],
  "flows": [
@@ -32,31 +38,31 @@
      "qty": 22,
      "avg": 444.5328,
      "date": "2026-12-09",
-     "last": 469.5
+     "last": 470.1000061035156
     },
     "SIGMAADV": {
      "qty": 9,
      "avg": 1056.7666,
      "date": "2026-12-09",
-     "last": 1060.300048828125
+     "last": 1007.2999877929688
     },
     "TBZ": {
      "qty": 17,
      "avg": 563.6756,
      "date": "2026-12-09",
-     "last": 538.9500122070312
+     "last": 541.8499755859375
     },
     "KABRAEXTRU": {
      "qty": 12,
      "avg": 818.3307955566406,
      "date": "2026-12-09",
-     "last": 839.2999877929688
+     "last": 801.0999755859375
     },
     "RAYMOND": {
      "qty": 7,
      "avg": 1391.0673044433595,
      "date": "2026-12-09",
-     "last": 1351.9000244140625
+     "last": 1314.5999755859375
     }
    }
   },
@@ -71,108 +77,91 @@
      "qty": 178,
      "avg": 280.63636,
      "date": "2026-12-09",
-     "last": 280.0299987792969
+     "last": 279.6600036621094
     }
    }
   }
  },
  "vcp_pending": [],
  "vcp_exit_flags": [],
- "open_orders": [
-  {
-   "member": "aparna",
-   "sleeve": "legacy",
-   "kind": "SELL",
-   "sym": "COLPAL",
-   "qty": 1,
-   "price": 1721.3,
-   "stop": null,
-   "stop_ref": null,
-   "note": "weak old holding"
-  },
-  {
-   "member": "aparna",
-   "sleeve": "legacy",
-   "kind": "SELL",
-   "sym": "DABUR",
-   "qty": 1,
-   "price": 400.35,
-   "stop": null,
-   "stop_ref": null,
-   "note": "weak old holding"
-  },
-  {
-   "member": "aparna",
-   "sleeve": "legacy",
-   "kind": "SELL",
-   "sym": "HDFCLIFE",
-   "qty": 1,
-   "price": 574.05,
-   "stop": null,
-   "stop_ref": null,
-   "note": "weak old holding"
-  },
-  {
-   "member": "aparna",
-   "sleeve": "legacy",
-   "kind": "SELL",
-   "sym": "LTF",
-   "qty": 12,
-   "price": 267.75,
-   "stop": null,
-   "stop_ref": null,
-   "note": "weak old holding"
-  },
-  {
-   "member": "aparna",
-   "sleeve": "legacy",
-   "kind": "SELL",
-   "sym": "MANAPPURAM",
-   "qty": 2,
-   "price": 269.9,
-   "stop": null,
-   "stop_ref": null,
-   "note": "weak old holding"
-  },
-  {
-   "member": "aparna",
-   "sleeve": "legacy",
-   "kind": "SELL",
-   "sym": "PFC",
-   "qty": 2,
-   "price": 318.9,
-   "stop": null,
-   "stop_ref": null,
-   "note": "weak old holding"
-  }
- ],
- "last_run": "2026-12-09",
+ "open_orders": [],
+ "last_run": "2026-12-10",
  "legacy": {
   "ADANIENT": 1,
   "ADANIGREEN": 8,
   "ADANIPORTS": 1,
   "ASIANPAINT": 5,
   "AXISBANK": 1,
-  "COLPAL": 1,
-  "DABUR": 1,
   "HDFCAMC": 2,
   "HDFCBANK": 24,
-  "HDFCLIFE": 1,
   "HINDUNILVR": 6,
   "INFY": 5,
   "ITC": 30,
   "ITCHOTELS": 3,
   "KWIL": 6,
-  "LTF": 12,
   "M&M": 5,
-  "MANAPPURAM": 2,
   "PAYTM": 10,
-  "PFC": 2,
   "PRIMO": 10,
   "TCS": 5
  },
  "applied_deposits": [],
  "deploy_queue": [],
  "legacy_policy_seen": "sell_weak",
- "last_text": "<b>Aparna \u00b7 Wed 09 Dec 2026</b>\n\ud83d\udcdd <b>PAPER RUN \u2013 do NOT place the system's orders.</b> Just check they make sense. (The <b>old holdings</b> sells below ARE real.)\nValue \u20b9100,030 \u00b7 NAV 100.03\n\n<b>\ud83e\uddf9 Old holdings \u2013 sell tomorrow 9:15 (real orders)</b>\n\ud83d\udd34 SELL COLPAL \u00d7 1 \u00b7 limit 1721.30 <i>(weak: bottom 40% strength and below its 200-day avg)</i>\n\ud83d\udd34 SELL DABUR \u00d7 1 \u00b7 limit 400.35 <i>(weak: bottom 40% strength and below its 200-day avg)</i>\n\ud83d\udd34 SELL HDFCLIFE \u00d7 1 \u00b7 limit 574.05 <i>(weak: bottom 40% strength and below its 200-day avg)</i>\n\ud83d\udd34 SELL LTF \u00d7 12 \u00b7 limit 267.75 <i>(weak: bottom 40% strength and below its 200-day avg)</i>\n\ud83d\udd34 SELL MANAPPURAM \u00d7 2 \u00b7 limit 269.90 <i>(weak: bottom 40% strength and below its 200-day avg)</i>\n\ud83d\udd34 SELL PFC \u00d7 2 \u00b7 limit 318.90 <i>(weak: bottom 40% strength and below its 200-day avg)</i>\n\n<b>Old holdings check (outside the system)</b>\n3 strong \u00b7 11 ok \u00b7 6 weak\nStrong (would qualify for momentum): ADANIPORTS, ITCHOTELS, PAYTM\n\n<b>\ud83d\udcf0 Market today</b>\n\u2022 Uday Kotak says India must replicate stock market success in trade and technology - CNBC TV18\n\u2022 Why is the Stock Market Up Today? Fall in Oil Prices and FII Buying Among Others are Driving Today\u2019s Market Rally\n\nTap \u2705 Done / \u274c Skipped below once handled."
+ "last_text": "<b>Aparna \u00b7 Thu 10 Dec 2026</b>\n\ud83d\udcdd <b>PAPER RUN \u2013 do NOT place the system's orders.</b> Just check they make sense.\nValue \u20b998,830 \u00b7 NAV 98.83\n\n\u2705 Nothing to do today.\n\n<b>Notes</b>\n\ud83e\uddf9 Old holding COLPAL sold (~\u20b91,717). Leave the cash in the account: it&#x27;s part of the \u20b91L start.\n\ud83e\uddf9 Old holding DABUR sold (~\u20b9384). Leave the cash in the account: it&#x27;s part of the \u20b91L start.\n\ud83e\uddf9 Old holding HDFCLIFE sold (~\u20b9561). Leave the cash in the account: it&#x27;s part of the \u20b91L start.\n\ud83e\uddf9 Old holding LTF sold (~\u20b93,194). Leave the cash in the account: it&#x27;s part of the \u20b91L start.\n\ud83e\uddf9 Old holding MANAPPURAM sold (~\u20b9525). Leave the cash in the account: it&#x27;s part of the \u20b91L start.\n\ud83e\uddf9 Old holding PFC sold (~\u20b9624). Leave the cash in the account: it&#x27;s part of the \u20b91L start.\n\n<b>\ud83d\udcf0 Market today</b>\n\u2022 India VIX Rises 0.69% to 14.57 as Sensex Falls\n\u2022 NSE got SEBI&#x27;s nod to launch derivatives on Nifty India FPI 150 Index from August 12\n\n\ud83d\udca1 The plan only fails if it is abandoned in the middle of a drawdown.",
+ "closed": [
+  {
+   "sleeve": "legacy",
+   "sym": "COLPAL",
+   "qty": 1,
+   "exit": 1734.699951171875,
+   "avg": null,
+   "date": "2026-12-10",
+   "reason": "weak old holding"
+  },
+  {
+   "sleeve": "legacy",
+   "sym": "DABUR",
+   "qty": 1,
+   "exit": 400.3999938964844,
+   "avg": null,
+   "date": "2026-12-10",
+   "reason": "weak old holding"
+  },
+  {
+   "sleeve": "legacy",
+   "sym": "HDFCLIFE",
+   "qty": 1,
+   "exit": 577.25,
+   "avg": null,
+   "date": "2026-12-10",
+   "reason": "weak old holding"
+  },
+  {
+   "sleeve": "legacy",
+   "sym": "LTF",
+   "qty": 12,
+   "exit": 267.75,
+   "avg": null,
+   "date": "2026-12-10",
+   "reason": "weak old holding"
+  },
+  {
+   "sleeve": "legacy",
+   "sym": "MANAPPURAM",
+   "qty": 2,
+   "exit": 270.6000061035156,
+   "avg": null,
+   "date": "2026-12-10",
+   "reason": "weak old holding"
+  },
+  {
+   "sleeve": "legacy",
+   "sym": "PFC",
+   "qty": 2,
+   "exit": 320.25,
+   "avg": null,
+   "date": "2026-12-10",
+   "reason": "weak old holding"
+  }
+ ]
 }
