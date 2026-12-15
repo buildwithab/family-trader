@@ -33,6 +33,12 @@
    "nav": 97.2954590573535,
    "total": 147295.4590573535,
    "nifty": 25931.5
+  },
+  {
+   "date": "2026-12-15",
+   "nav": 97.50864615702326,
+   "total": 147618.2027086523,
+   "nifty": 25900.599609375
   }
  ],
  "flows": [
@@ -49,37 +55,67 @@
  ],
  "sleeves": {
   "momentum": {
-   "cash": 42486.37589827928,
+   "cash": 1911.8948782792713,
    "positions": {
     "CUPID": {
      "qty": 22,
      "avg": 444.5328,
      "date": "2026-12-09",
-     "last": 437.75
+     "last": 442.25
     },
     "SIGMAADV": {
      "qty": 9,
      "avg": 1056.7666,
      "date": "2026-12-09",
-     "last": 1003.0
+     "last": 978.5
     },
     "TBZ": {
      "qty": 17,
      "avg": 563.6756,
      "date": "2026-12-09",
-     "last": 559.0999755859375
+     "last": 584.75
     },
     "KABRAEXTRU": {
      "qty": 12,
      "avg": 818.3307955566406,
      "date": "2026-12-09",
-     "last": 774.6500244140625
+     "last": 792.5499877929688
     },
     "RAYMOND": {
      "qty": 7,
      "avg": 1391.0673044433595,
      "date": "2026-12-09",
-     "last": 1204.699951171875
+     "last": 1144.5
+    },
+    "RATNAVEER": {
+     "qty": 16,
+     "avg": 516.8194400000001,
+     "date": "2026-12-15",
+     "last": 513.6500244140625
+    },
+    "SETL": {
+     "qty": 19,
+     "avg": 440.42788,
+     "date": "2026-12-15",
+     "last": 465.79998779296875
+    },
+    "BLISSGVS": {
+     "qty": 11,
+     "avg": 715.6077,
+     "date": "2026-12-15",
+     "last": 718.6500244140625
+    },
+    "SBC": {
+     "qty": 106,
+     "avg": 81.14726,
+     "date": "2026-12-15",
+     "last": 81.44999694824219
+    },
+    "STLTECH": {
+     "qty": 14,
+     "avg": 533.139,
+     "date": "2026-12-15",
+     "last": 530.0999755859375
     }
    }
   },
@@ -88,88 +124,21 @@
    "positions": {}
   },
   "dual": {
-   "cash": 9129.80514393749,
+   "cash": 122.20898393748939,
    "positions": {
     "SETFNIF50": {
-     "qty": 178,
-     "avg": 280.63636,
+     "qty": 210,
+     "avg": 280.76603923809523,
      "date": "2026-12-09",
-     "last": 279.7099914550781
+     "last": 278.8399963378906
     }
    }
   }
  },
  "vcp_pending": [],
  "vcp_exit_flags": [],
- "open_orders": [
-  {
-   "member": "aparna",
-   "sleeve": "momentum",
-   "kind": "BUY",
-   "sym": "RATNAVEER",
-   "qty": 16,
-   "price": 516.2,
-   "stop": null,
-   "stop_ref": null,
-   "note": "new"
-  },
-  {
-   "member": "aparna",
-   "sleeve": "momentum",
-   "kind": "BUY",
-   "sym": "SETL",
-   "qty": 19,
-   "price": 439.9,
-   "stop": null,
-   "stop_ref": null,
-   "note": "new"
-  },
-  {
-   "member": "aparna",
-   "sleeve": "momentum",
-   "kind": "BUY",
-   "sym": "BLISSGVS",
-   "qty": 11,
-   "price": 714.75,
-   "stop": null,
-   "stop_ref": null,
-   "note": "new"
-  },
-  {
-   "member": "aparna",
-   "sleeve": "momentum",
-   "kind": "BUY",
-   "sym": "SBC",
-   "qty": 106,
-   "price": 81.05,
-   "stop": null,
-   "stop_ref": null,
-   "note": "new"
-  },
-  {
-   "member": "aparna",
-   "sleeve": "momentum",
-   "kind": "BUY",
-   "sym": "STLTECH",
-   "qty": 14,
-   "price": 558.5,
-   "stop": null,
-   "stop_ref": null,
-   "note": "new"
-  },
-  {
-   "member": "aparna",
-   "sleeve": "dual",
-   "kind": "BUY",
-   "sym": "SETFNIF50",
-   "qty": 32,
-   "price": 281.15,
-   "stop": null,
-   "stop_ref": null,
-   "note": "Nifty/Gold \u2192 equity"
-  }
- ],
- "last_run": "2026-12-14",
+ "open_orders": [],
+ "last_run": "2026-12-15",
  "legacy": {
   "ADANIENT": 1,
   "ADANIGREEN": 8,
@@ -193,7 +162,7 @@
  ],
  "deploy_queue": [],
  "legacy_policy_seen": "sell_weak",
- "last_text": "<b>Aparna \u00b7 Mon 14 Dec 2026</b>\n\ud83d\udcdd <b>PAPER RUN \u2013 do NOT place the system's orders.</b> Just check they make sense.\nValue \u20b9147,295 \u00b7 NAV 97.30\n\n<b>1) Tomorrow 9:15 \u2013 Kite orders (CNC)</b>\n\ud83d\udfe2 BUY RATNAVEER \u00d7 16 \u00b7 limit 516.20 <i>(Momentum: new)</i>\n\ud83d\udfe2 BUY SETL \u00d7 19 \u00b7 limit 439.90 <i>(Momentum: new)</i>\n\ud83d\udfe2 BUY BLISSGVS \u00d7 11 \u00b7 limit 714.75 <i>(Momentum: new)</i>\n\ud83d\udfe2 BUY SBC \u00d7 106 \u00b7 limit 81.05 <i>(Momentum: new)</i>\n\ud83d\udfe2 BUY STLTECH \u00d7 14 \u00b7 limit 558.50 <i>(Momentum: new)</i>\n\ud83d\udfe2 BUY SETFNIF50 \u00d7 32 \u00b7 limit 281.15 <i>(Nifty/Gold: Nifty/Gold \u2192 equity)</i>\n\n<b>Notes</b>\n\ud83d\udcb0 Added \u20b950,000: orders below put it to work.\n\n<i>Month-end: Nifty/Gold \u2192 equity \u00b7 split M/V/NG 60%/0%/40% \u00b7 10 momentum stocks</i>\n\n<b>\ud83d\udcf0 Market today</b>\n\u2022 Why US stocks are up today: US stocks open muted as AI sector seesaws after losses\n\u2022 US Stock Market Live: US stocks open muted as AI sector seesaws after losses\n\nTap \u2705 Done / \u274c Skipped below once handled.",
+ "last_text": "<b>Aparna \u00b7 Tue 15 Dec 2026</b>\n\ud83d\udcdd <b>PAPER RUN \u2013 do NOT place the system's orders.</b> Just check they make sense.\nValue \u20b9147,618 \u00b7 NAV 97.51\n\n\u2705 Nothing to do today.\n\n<b>\ud83d\udcf0 Market today</b>\n\u2022 Sensex, Nifty fall for second straight session as banking, realty stocks weigh; India-US trade deal in focus\n\u2022 Sensex, Nifty in red even as India-US sign historic trade deal. Why market bulls are not celebrating?\n\n\ud83d\udca1 The system wins through a few big winners a year. Skipping signals after a bad month is how most people miss them.",
  "closed": [
   {
    "sleeve": "legacy",

@@ -1,15 +1,6 @@
-run: 49320961901 event: schedule at Mon Dec 14 15:25:55 UTC 2026
+run: 49571837955 event: schedule at Tue Dec 15 15:11:01 UTC 2026
 tokens set: telegram=true smtp_user=true smtp_pass=true
-ERROR:yfinance:
-1 Failed download:
-ERROR:yfinance:['AARVI.NS']: OperationalError('database is locked')
-ERROR:yfinance:HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: TANFACIND.NS"}}}
-ERROR:yfinance:$TANFACIND.NS: No data found, symbol may be delisted
-ERROR:yfinance:
-1 Failed download:
-ERROR:yfinance:['TANFACIND.NS']: No data found, symbol may be delisted
-WARNING:tsys.news:news feed failed (https://news.google.com/rss/search?q=(se): 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=(sensex+OR+nifty+OR+%22stock+market%22)+india+when:1d&hl=en-IN&gl=IN&ceid=IN:en
-INFO:tsys:data date 2026-12-14, 2618 stocks, problems: none
+INFO:tsys:data date 2026-12-15, 2618 stocks, problems: none
 INFO:tsys.notify:telegram sent to 798019505
 INFO:tsys.notify:email sent to aswinworkmail01@gmail.com
 INFO:tsys.hub:hub updated
