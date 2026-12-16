@@ -39,6 +39,12 @@
    "nav": 97.50864615702326,
    "total": 147618.2027086523,
    "nifty": 25900.599609375
+  },
+  {
+   "date": "2026-12-16",
+   "nav": 96.83823043508598,
+   "total": 146603.2612871435,
+   "nifty": 25666.69921875
   }
  ],
  "flows": [
@@ -61,61 +67,61 @@
      "qty": 22,
      "avg": 444.5328,
      "date": "2026-12-09",
-     "last": 442.25
+     "last": 445.8999938964844
     },
     "SIGMAADV": {
      "qty": 9,
      "avg": 1056.7666,
      "date": "2026-12-09",
-     "last": 978.5
+     "last": 980.8499755859375
     },
     "TBZ": {
      "qty": 17,
      "avg": 563.6756,
      "date": "2026-12-09",
-     "last": 584.75
+     "last": 564.7999877929688
     },
     "KABRAEXTRU": {
      "qty": 12,
      "avg": 818.3307955566406,
      "date": "2026-12-09",
-     "last": 792.5499877929688
+     "last": 771.1500244140625
     },
     "RAYMOND": {
      "qty": 7,
      "avg": 1391.0673044433595,
      "date": "2026-12-09",
-     "last": 1144.5
+     "last": 1087.300048828125
     },
     "RATNAVEER": {
      "qty": 16,
      "avg": 516.8194400000001,
      "date": "2026-12-15",
-     "last": 513.6500244140625
+     "last": 513.1500244140625
     },
     "SETL": {
      "qty": 19,
      "avg": 440.42788,
      "date": "2026-12-15",
-     "last": 465.79998779296875
+     "last": 456.20001220703125
     },
     "BLISSGVS": {
      "qty": 11,
      "avg": 715.6077,
      "date": "2026-12-15",
-     "last": 718.6500244140625
+     "last": 713.3499755859375
     },
     "SBC": {
      "qty": 106,
      "avg": 81.14726,
      "date": "2026-12-15",
-     "last": 81.44999694824219
+     "last": 82.70999908447266
     },
     "STLTECH": {
      "qty": 14,
      "avg": 533.139,
      "date": "2026-12-15",
-     "last": 530.0999755859375
+     "last": 522.8499755859375
     }
    }
   },
@@ -130,15 +136,38 @@
      "qty": 210,
      "avg": 280.76603923809523,
      "date": "2026-12-09",
-     "last": 278.8399963378906
+     "last": 279.29998779296875
     }
    }
   }
  },
  "vcp_pending": [],
  "vcp_exit_flags": [],
- "open_orders": [],
- "last_run": "2026-12-15",
+ "open_orders": [
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "SELL",
+   "sym": "RAYMOND",
+   "qty": 7,
+   "price": 1081.85,
+   "stop": null,
+   "stop_ref": null,
+   "note": "dropped from top"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "BUY",
+   "sym": "MENONBE",
+   "qty": 21,
+   "price": 402.3,
+   "stop": null,
+   "stop_ref": null,
+   "note": "new"
+  }
+ ],
+ "last_run": "2026-12-16",
  "legacy": {
   "ADANIENT": 1,
   "ADANIGREEN": 8,
@@ -162,7 +191,7 @@
  ],
  "deploy_queue": [],
  "legacy_policy_seen": "sell_weak",
- "last_text": "<b>Aparna \u00b7 Tue 15 Dec 2026</b>\n\ud83d\udcdd <b>PAPER RUN \u2013 do NOT place the system's orders.</b> Just check they make sense.\nValue \u20b9147,618 \u00b7 NAV 97.51\n\n\u2705 Nothing to do today.\n\n<b>\ud83d\udcf0 Market today</b>\n\u2022 Sensex, Nifty fall for second straight session as banking, realty stocks weigh; India-US trade deal in focus\n\u2022 Sensex, Nifty in red even as India-US sign historic trade deal. Why market bulls are not celebrating?\n\n\ud83d\udca1 The system wins through a few big winners a year. Skipping signals after a bad month is how most people miss them.",
+ "last_text": "<b>Aparna \u00b7 Wed 16 Dec 2026</b>\n\ud83d\udcdd <b>PAPER RUN \u2013 do NOT place the system's orders.</b> Just check they make sense.\nValue \u20b9146,603 \u00b7 NAV 96.84\n\n<b>1) Tomorrow 9:15 \u2013 Kite orders (CNC)</b>\n\ud83d\udd34 SELL RAYMOND \u00d7 7 \u00b7 limit 1081.85 <i>(Momentum: dropped from top)</i>\n\ud83d\udfe2 BUY MENONBE \u00d7 21 \u00b7 limit 402.30 <i>(Momentum: new)</i>\n\n<i>Month-end: Nifty/Gold \u2192 equity \u00b7 split M/V/NG 60%/0%/40% \u00b7 10 momentum stocks</i>\n\n<b>\ud83d\udcf0 Market today</b>\n\u2022 Why Stock Market is Down Today? Key Reasons Behind the Fall of Benchmarks in Today\u2019s Trade\n\u2022 Jefferies sees Indian equities outperforming EM peers in 2027, sets Nifty target at 29,500\n\nTap \u2705 Done / \u274c Skipped below once handled.",
  "closed": [
   {
    "sleeve": "legacy",
@@ -219,5 +248,6 @@
    "reason": "weak old holding"
   }
  ],
- "dd_step": 0
+ "dd_step": 0,
+ "last_momentum": "2026-12"
 }
