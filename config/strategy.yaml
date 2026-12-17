@@ -17,6 +17,8 @@ momentum:
     - [200000, 20]
   rebalance_day: 16               # swap stocks on the first trading day on/after the 16th (2007-2026: +1.3%/yr vs the 1st)
   limit_buffer_pct: 0.5           # limit price = last close +0.5% for buys, -0.5% for sells
+  max_volatility: 0.60            # skip stocks whose 1-year volatility is above 60% (Dec 2026 test: smaller worst fall on
+                                  # 20/20 paths, 2004-2026; full system: better return in 6 of 8 start dates). null = off
 
 vcp:
   min_sleeve_rs: 100000           # below this the VCP share goes to dual momentum instead

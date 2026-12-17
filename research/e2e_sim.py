@@ -21,6 +21,17 @@ random.seed(7)
 panel = DATA.PanelProvider()
 FULL = panel.stocks()
 NIFTY, GOLD = panel.series("^NSEI"), panel.series("GOLDBEES.NS")
+def _extend(base, etf):
+    """index files stop earlier than the stock panel: continue them with the ETF's daily moves"""
+    x = pd.concat(pd.read_csv(f"/home/claude/data_dl/Indian_Stocks_Analysis/dataset/nse_daily/{y}.csv.gz") for y in (2025, 2026))
+    e = x[x.symbol == etf].assign(date=lambda d: pd.to_datetime(d.date)).set_index("date").close.sort_index()
+    e.index = pd.DatetimeIndex(e.index).as_unit("ns"); e = e[~e.index.duplicated()]
+    last = base.index[-1]
+    if last not in e.index or e.index[-1] <= last: return base
+    ext = e.loc[last:] / e.loc[last] * base.iloc[-1]
+    return pd.concat([base, ext.iloc[1:]])
+NIFTY, GOLD = _extend(NIFTY, "NIFTYBEES"), _extend(GOLD, "GOLDBEES")
+print("index data to", NIFTY.index[-1].date(), GOLD.index[-1].date())
 ETF = {}
 
 
@@ -40,7 +51,8 @@ class SimProvider(DATA.YahooProvider):
         return out
 
 
-FULL_I = S.indicators(FULL, yaml.safe_load(open("config/strategy.yaml")))
+_sc = yaml.safe_load(open("config/strategy.yaml"))
+FULL_I = S.indicators(FULL, _sc)
 R.S.indicators = lambda P, cfg: {k: v.loc[:P["adj"].index[-1]] for k, v in FULL_I.items()}
 R.NEWS.headlines = lambda n=2: ["Test headline one", "Test headline two"]
 
@@ -49,12 +61,23 @@ tmp = tempfile.mkdtemp()
 os.makedirs(f"{tmp}/config"); os.makedirs(f"{tmp}/state")
 for f in ("strategy.yaml", "members.yaml", "universe.csv"):
     shutil.copy(f"config/{f}", f"{tmp}/config/{f}")
+if os.environ.get("MAXVOL") is not None:
+    sc = yaml.safe_load(open(f"{tmp}/config/strategy.yaml"))
+    sc["momentum"]["max_volatility"] = float(os.environ["MAXVOL"]) or None
+    yaml.safe_dump(sc, open(f"{tmp}/config/strategy.yaml", "w"), sort_keys=False)
 mem = yaml.safe_load(open(f"{tmp}/config/members.yaml"))
 a = mem["members"][0]
 a["mode"] = mode
-a["deposits"] = [{"date": "2017-09-11", "amount": 100000},
+a["deposits"] = json.loads(os.environ["DEPOSITS"]) if os.environ.get("DEPOSITS") else [
+                 {"date": "2017-09-11", "amount": 100000},
                  {"date": "2020-06-05", "amount": 450000, "spread_months": 3},     # crosses Rs 5L -> VCP switches on
                  {"date": "2022-03-01", "amount": -150000}]                       # withdrawal
+if os.environ.get("NO_LEGACY"): a["legacy_holdings"] = {}
+if os.environ.get("CAPITAL"): a["start_capital_rs"] = int(os.environ["CAPITAL"])
+if os.environ.get("MIX"):     # e.g. MIX=1,0,0 -> momentum only (also for small accounts)
+    mm, vv, dd = map(float, os.environ["MIX"].split(","))
+    for pr in mem["profiles"].values():
+        pr.update(momentum=mm, vcp=vv, dual_momentum=dd); pr["small"] = {"momentum": mm, "vcp": 0.0 if mm + dd else vv, "dual_momentum": dd}
 mem["members"] = [a]
 yaml.safe_dump(mem, open(f"{tmp}/config/members.yaml", "w"), sort_keys=False)
 R.ROOT = tmp
@@ -74,12 +97,12 @@ t0 = time.time()
 prov = SimProvider()
 recon_day = days[len(days) // 2]
 for i, D in enumerate(days):
-    if random.random() < 0.03 and i > 5:          # nightly run failed / GitHub skipped it
+    if not os.environ.get("NO_CHAOS") and random.random() < 0.03 and i > 5:          # nightly run failed / GitHub skipped it
         seen["missed"] += 1; continue
-    if D.strftime("%Y-%m-%d") == "2021-01-12":     # money added through Telegram /add
+    if not os.environ.get("NO_CHAOS") and D.strftime("%Y-%m-%d") == "2021-01-12":     # money added through Telegram /add
         INBOX["deposits"].append({"member": "aparna", "date": "2021-01-12", "amount": 40000, "spread_months": 1})
         seen["tg_add"] += 1
-    if D == recon_day:                             # Kite holdings file: one system stock missing, one extra stock
+    if D == recon_day and not os.environ.get("NO_CHAOS"):                             # Kite holdings file: one system stock missing, one extra stock
         st = json.load(open(statef))
         held = {}
         for k in SLEEVES:
@@ -103,7 +126,7 @@ for i, D in enumerate(days):
         problems.append(f"{D.date()}: expected exactly 1 message, got {len(SENT) - n_sent}")
     text = SENT[-1][1]
     # same-day re-run must not change anything
-    if random.random() < 0.05:
+    if not os.environ.get("NO_CHAOS") and random.random() < 0.05:
         snap = open(statef).read()
         R.run(prov, today=D, dry_run=False)
         if open(statef).read() != snap: problems.append(f"{D.date()}: re-run changed the books")
@@ -152,3 +175,4 @@ with open(f"{tmp}/sample_messages.txt", "w") as f:
         if any(x in t for x in ("Report card", "Old holdings", "holdings check", "💰", "🏧", "long-term", "peak", "CRASH")):
             f.write(t + "\n" + json.dumps(b) + "\n" + "=" * 60 + "\n")
 print("samples:", f"{tmp}/sample_messages.txt")
+print("STATE:", statef)

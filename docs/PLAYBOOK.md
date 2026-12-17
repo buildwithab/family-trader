@@ -61,6 +61,23 @@ The end-to-end replay of the live code, 2016-06 to 2026-09, gave **+23.0%/yr wit
   - ₹1L start + ₹1L every 3 months (₹40L put in) → after 10 years: worst ₹69L, typical ₹1.08Cr, best ₹1.61Cr.
   - Every 2 months (₹60L put in) → ₹1.02Cr / ₹1.62Cr / ₹2.39Cr.
 
+### Dec 2026 loss-reduction research (momentum part)
+Test bench `research/momvariants.py` and `research/paths.py`: 23+ variants on 2016–2026 (no survivorship bias) and 2004–2016 (includes 2008), each on 10 rebalance days.
+- **Adopted: skip stocks with 1-year volatility above 60%** (`momentum.max_volatility: 0.60`), switched on in paper from 18 Dec 2026.
+  - Momentum alone: smaller worst fall on 20 of 20 paths; equal or better return on 80–100% of them.
+  - Full system replay 2016–26: +24.0%/yr and −29% worst fall, vs +21.5% and −35% without it.
+  - ₹1L 60/40 account: better return in 3 of 4 start dates, smaller worst fall in 3 of 4.
+- **Rejected:**
+  - Excluding ASM-style surveillance stocks: return 33% → 16%, because it removes the big winners.
+  - Fixed stops (15/25%) and trailing stops (20/30%).
+  - A market-breadth filter.
+  - The FIP smoothness filter and skipping the last month: worse or no help.
+- **Not adopted (trade-off):**
+  - 52-week-high filter: smaller falls but lower return, and a bad 2025–26.
+  - Volatility targeting: smaller falls; return gain only in 2004–16. It overlaps the crash rule.
+- **2026 replay** (₹1L + ₹9k/month, Jan–Nov): +2.0% vs Nifty −2.4%, worst fall −22%. Raymond never made the top 10 on a buying day (ranks 33, 19, 12 on 16 Sep/Oct/Nov). The live system bought it only on day one (8 Dec) near its top, and sold it −22% on the 16 Dec swap.
+- **Data note:** the offline panel's open/high/low are already split-adjusted and only "close" is raw. Never multiply opens by adj/close.
+
 ## 5. Architecture
 - **Repo:** `github.com/buildwithab/family-trader` (private). Work directory in Claude sessions: `/home/claude/family-trader`.
   - Push with `git -c push.negotiate=true push`.

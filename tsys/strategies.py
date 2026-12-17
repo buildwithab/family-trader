@@ -21,6 +21,9 @@ def indicators(P: dict, cfg: dict) -> dict:
            I["sma200"].notna() & I["hi252"].notna()
     I["elig"] = elig
     I["rs_pct"] = rs.where(elig).rank(axis=1, pct=True) * 100
+    dr = a.pct_change(fill_method=None)
+    dr = dr.where(dr.abs() < 0.6)                                  # ignore bad prints
+    I["vol252"] = dr.rolling(252, min_periods=200).std() * np.sqrt(252)   # yearly volatility
     I["trend_template"] = elig & (
         (a > I["sma150"]) & (a > I["sma200"]) & (I["sma150"] > I["sma200"]) &
         (I["sma200"] > I["sma200"].shift(21)) & (I["sma50"] > I["sma150"]) & (I["sma50"] > I["sma200"]) &
@@ -40,6 +43,10 @@ def momentum_count(sleeve_value: float, cfg: dict) -> int:
 def momentum_targets(I: dict, date, n: int, held: list[str], cfg: dict, avoid=()) -> list[str]:
     """Top-n by relative strength; keep a holding while it stays within the top (keep_multiple*n)."""
     rk = I["rs_pct"].loc[date].dropna()
+    mv = cfg["momentum"].get("max_volatility")
+    if mv:                                       # skip wild stocks (yearly volatility above the cap); tested 2004-2026
+        vol = I["vol252"].loc[date].reindex(rk.index)
+        rk = rk[~(vol > mv)]
     rk = rk[~rk.index.isin(list(avoid))].sort_values(ascending=False)
     keep_n = cfg["momentum"]["keep_rank_multiple"] * n
     top_keep = set(rk.index[:keep_n])
