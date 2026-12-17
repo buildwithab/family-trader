@@ -45,6 +45,12 @@
    "nav": 96.83823043508598,
    "total": 146603.2612871435,
    "nifty": 25666.69921875
+  },
+  {
+   "date": "2026-12-17",
+   "nav": 96.96640369338814,
+   "total": 146797.3026031865,
+   "nifty": 25660.25
   }
  ],
  "flows": [
@@ -61,67 +67,67 @@
  ],
  "sleeves": {
   "momentum": {
-   "cash": 1911.8948782792713,
+   "cash": 1002.6010502792687,
    "positions": {
     "CUPID": {
      "qty": 22,
      "avg": 444.5328,
      "date": "2026-12-09",
-     "last": 445.8999938964844
+     "last": 430.95001220703125
     },
     "SIGMAADV": {
      "qty": 9,
      "avg": 1056.7666,
      "date": "2026-12-09",
-     "last": 980.8499755859375
+     "last": 1007.25
     },
     "TBZ": {
      "qty": 17,
      "avg": 563.6756,
      "date": "2026-12-09",
-     "last": 564.7999877929688
+     "last": 543.0
     },
     "KABRAEXTRU": {
      "qty": 12,
      "avg": 818.3307955566406,
      "date": "2026-12-09",
-     "last": 771.1500244140625
-    },
-    "RAYMOND": {
-     "qty": 7,
-     "avg": 1391.0673044433595,
-     "date": "2026-12-09",
-     "last": 1087.300048828125
+     "last": 768.9500122070312
     },
     "RATNAVEER": {
      "qty": 16,
      "avg": 516.8194400000001,
      "date": "2026-12-15",
-     "last": 513.1500244140625
+     "last": 514.2999877929688
     },
     "SETL": {
      "qty": 19,
      "avg": 440.42788,
      "date": "2026-12-15",
-     "last": 456.20001220703125
+     "last": 501.79998779296875
     },
     "BLISSGVS": {
      "qty": 11,
      "avg": 715.6077,
      "date": "2026-12-15",
-     "last": 713.3499755859375
+     "last": 715.2000122070312
     },
     "SBC": {
      "qty": 106,
      "avg": 81.14726,
      "date": "2026-12-15",
-     "last": 82.70999908447266
+     "last": 83.54000091552734
     },
     "STLTECH": {
      "qty": 14,
      "avg": 533.139,
      "date": "2026-12-15",
-     "last": 522.8499755859375
+     "last": 535.9500122070312
+    },
+    "MENONBE": {
+     "qty": 21,
+     "avg": 402.78276000000005,
+     "date": "2026-12-17",
+     "last": 402.6000061035156
     }
    }
   },
@@ -136,38 +142,15 @@
      "qty": 210,
      "avg": 280.76603923809523,
      "date": "2026-12-09",
-     "last": 279.29998779296875
+     "last": 277.260009765625
     }
    }
   }
  },
  "vcp_pending": [],
  "vcp_exit_flags": [],
- "open_orders": [
-  {
-   "member": "aparna",
-   "sleeve": "momentum",
-   "kind": "SELL",
-   "sym": "RAYMOND",
-   "qty": 7,
-   "price": 1081.85,
-   "stop": null,
-   "stop_ref": null,
-   "note": "dropped from top"
-  },
-  {
-   "member": "aparna",
-   "sleeve": "momentum",
-   "kind": "BUY",
-   "sym": "MENONBE",
-   "qty": 21,
-   "price": 402.3,
-   "stop": null,
-   "stop_ref": null,
-   "note": "new"
-  }
- ],
- "last_run": "2026-12-16",
+ "open_orders": [],
+ "last_run": "2026-12-17",
  "legacy": {
   "ADANIENT": 1,
   "ADANIGREEN": 8,
@@ -191,7 +174,7 @@
  ],
  "deploy_queue": [],
  "legacy_policy_seen": "sell_weak",
- "last_text": "<b>Aparna \u00b7 Wed 16 Dec 2026</b>\n\ud83d\udcdd <b>PAPER RUN \u2013 do NOT place the system's orders.</b> Just check they make sense.\nValue \u20b9146,603 \u00b7 NAV 96.84\n\n<b>1) Tomorrow 9:15 \u2013 Kite orders (CNC)</b>\n\ud83d\udd34 SELL RAYMOND \u00d7 7 \u00b7 limit 1081.85 <i>(Momentum: dropped from top)</i>\n\ud83d\udfe2 BUY MENONBE \u00d7 21 \u00b7 limit 402.30 <i>(Momentum: new)</i>\n\n<i>Month-end: Nifty/Gold \u2192 equity \u00b7 split M/V/NG 60%/0%/40% \u00b7 10 momentum stocks</i>\n\n<b>\ud83d\udcf0 Market today</b>\n\u2022 Why Stock Market is Down Today? Key Reasons Behind the Fall of Benchmarks in Today\u2019s Trade\n\u2022 Jefferies sees Indian equities outperforming EM peers in 2027, sets Nifty target at 29,500\n\nTap \u2705 Done / \u274c Skipped below once handled.",
+ "last_text": "<b>Aparna \u00b7 Thu 17 Dec 2026</b>\n\ud83d\udcdd <b>PAPER RUN \u2013 do NOT place the system's orders.</b> Just check they make sense.\nValue \u20b9146,797 \u00b7 NAV 96.97\n\n\u2705 Nothing to do today.\n\n<b>\ud83d\udcf0 Market today</b>\n\u2022 Why Stock Market is Down Today? Key Reasons Behind the Fall of Benchmarks in Today\u2019s Trade\n\u2022 Indian stock markets cheer interim US trade deal, Sensex jumps 300 points in early trade\n\n\ud83d\udca1 Losses are capped by stops and the crash rule; profits are not capped. Keep it that way.",
  "closed": [
   {
    "sleeve": "legacy",
@@ -246,6 +229,15 @@
    "avg": null,
    "date": "2026-12-10",
    "reason": "weak old holding"
+  },
+  {
+   "sleeve": "momentum",
+   "sym": "RAYMOND",
+   "qty": 7,
+   "exit": 1081.85,
+   "avg": 1391.0673044433595,
+   "date": "2026-12-17",
+   "reason": "dropped from top"
   }
  ],
  "dd_step": 0,

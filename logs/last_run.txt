@@ -1,9 +1,6 @@
-run: 49817178303 event: schedule at Wed Dec 16 14:18:11 UTC 2026
+run: 50073249487 event: schedule at Thu Dec 17 14:18:20 UTC 2026
 tokens set: telegram=true smtp_user=true smtp_pass=true
-ERROR:yfinance:
-1 Failed download:
-ERROR:yfinance:['AMDIND.NS']: OperationalError('database is locked')
-INFO:tsys:data date 2026-12-16, 2620 stocks, problems: none
+INFO:tsys:data date 2026-12-17, 2623 stocks, problems: none
 INFO:tsys.notify:telegram sent to 798019505
 INFO:tsys.notify:email sent to aswinworkmail01@gmail.com
 INFO:tsys.hub:hub updated
