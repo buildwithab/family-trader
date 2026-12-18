@@ -1,5 +1,5 @@
 {
- "units": 1513.8985979862236,
+ "units": 2025.1408094488334,
  "crash_mode": false,
  "last_monthly": "2026-11",
  "last_annual": null,
@@ -51,6 +51,12 @@
    "nav": 96.96640369338814,
    "total": 146797.3026031865,
    "nifty": 25660.25
+  },
+  {
+   "date": "2026-12-18",
+   "nav": 97.80100093252335,
+   "total": 198060.79819339645,
+   "nifty": 25728.55078125
   }
  ],
  "flows": [
@@ -63,71 +69,76 @@
    "date": "2026-12-14",
    "amount": 50000.0,
    "nav": 97.2954590573535
+  },
+  {
+   "date": "2026-12-18",
+   "amount": 50000.0,
+   "nav": 97.80100093252335
   }
  ],
  "sleeves": {
   "momentum": {
-   "cash": 1002.6010502792687,
+   "cash": 30015.888706076912,
    "positions": {
     "CUPID": {
      "qty": 22,
      "avg": 444.5328,
      "date": "2026-12-09",
-     "last": 430.95001220703125
+     "last": 442.8500061035156
     },
     "SIGMAADV": {
      "qty": 9,
      "avg": 1056.7666,
      "date": "2026-12-09",
-     "last": 1007.25
+     "last": 1010.5
     },
     "TBZ": {
      "qty": 17,
      "avg": 563.6756,
      "date": "2026-12-09",
-     "last": 543.0
+     "last": 539.75
     },
     "KABRAEXTRU": {
      "qty": 12,
      "avg": 818.3307955566406,
      "date": "2026-12-09",
-     "last": 768.9500122070312
+     "last": 775.6500244140625
     },
     "RATNAVEER": {
      "qty": 16,
      "avg": 516.8194400000001,
      "date": "2026-12-15",
-     "last": 514.2999877929688
+     "last": 513.2000122070312
     },
     "SETL": {
      "qty": 19,
      "avg": 440.42788,
      "date": "2026-12-15",
-     "last": 501.79998779296875
+     "last": 551.8499755859375
     },
     "BLISSGVS": {
      "qty": 11,
      "avg": 715.6077,
      "date": "2026-12-15",
-     "last": 715.2000122070312
+     "last": 750.9500122070312
     },
     "SBC": {
      "qty": 106,
      "avg": 81.14726,
      "date": "2026-12-15",
-     "last": 83.54000091552734
+     "last": 82.94000244140625
     },
     "STLTECH": {
      "qty": 14,
      "avg": 533.139,
      "date": "2026-12-15",
-     "last": 535.9500122070312
+     "last": 531.8499755859375
     },
     "MENONBE": {
      "qty": 21,
      "avg": 402.78276000000005,
      "date": "2026-12-17",
-     "last": 402.6000061035156
+     "last": 395.5
     }
    }
   },
@@ -136,21 +147,176 @@
    "positions": {}
   },
   "dual": {
-   "cash": 122.20898393748939,
+   "cash": 21108.921328139848,
    "positions": {
     "SETFNIF50": {
      "qty": 210,
      "avg": 280.76603923809523,
      "date": "2026-12-09",
-     "last": 277.260009765625
+     "last": 276.739990234375
     }
    }
   }
  },
  "vcp_pending": [],
  "vcp_exit_flags": [],
- "open_orders": [],
- "last_run": "2026-12-17",
+ "open_orders": [
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "SELL",
+   "sym": "TBZ",
+   "qty": 17,
+   "price": 537.05,
+   "stop": null,
+   "stop_ref": null,
+   "note": "dropped from top"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "SELL",
+   "sym": "KABRAEXTRU",
+   "qty": 12,
+   "price": 771.75,
+   "stop": null,
+   "stop_ref": null,
+   "note": "dropped from top"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "SELL",
+   "sym": "STLTECH",
+   "qty": 14,
+   "price": 529.15,
+   "stop": null,
+   "stop_ref": null,
+   "note": "dropped from top"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "BUY",
+   "sym": "CUPID",
+   "qty": 4,
+   "price": 445.1,
+   "stop": null,
+   "stop_ref": null,
+   "note": "top-up"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "BUY",
+   "sym": "SIGMAADV",
+   "qty": 2,
+   "price": 1015.6,
+   "stop": null,
+   "stop_ref": null,
+   "note": "top-up"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "BUY",
+   "sym": "RATNAVEER",
+   "qty": 7,
+   "price": 515.8,
+   "stop": null,
+   "stop_ref": null,
+   "note": "top-up"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "BUY",
+   "sym": "SETL",
+   "qty": 2,
+   "price": 554.65,
+   "stop": null,
+   "stop_ref": null,
+   "note": "top-up"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "BUY",
+   "sym": "BLISSGVS",
+   "qty": 4,
+   "price": 754.75,
+   "stop": null,
+   "stop_ref": null,
+   "note": "top-up"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "BUY",
+   "sym": "SBC",
+   "qty": 37,
+   "price": 83.4,
+   "stop": null,
+   "stop_ref": null,
+   "note": "top-up"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "BUY",
+   "sym": "MENONBE",
+   "qty": 9,
+   "price": 397.5,
+   "stop": null,
+   "stop_ref": null,
+   "note": "top-up"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "BUY",
+   "sym": "ATHERENERG",
+   "qty": 5,
+   "price": 2211.15,
+   "stop": null,
+   "stop_ref": null,
+   "note": "new"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "BUY",
+   "sym": "GREAVESCOT",
+   "qty": 31,
+   "price": 381.25,
+   "stop": null,
+   "stop_ref": null,
+   "note": "new"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "BUY",
+   "sym": "STYLEBAAZA",
+   "qty": 16,
+   "price": 700.2,
+   "stop": null,
+   "stop_ref": null,
+   "note": "new"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "dual",
+   "kind": "BUY",
+   "sym": "SETFNIF50",
+   "qty": 75,
+   "price": 278.15,
+   "stop": null,
+   "stop_ref": null,
+   "note": "Nifty/Gold \u2192 equity"
+  }
+ ],
+ "last_run": "2026-12-18",
  "legacy": {
   "ADANIENT": 1,
   "ADANIGREEN": 8,
@@ -170,11 +336,12 @@
   "TCS": 5
  },
  "applied_deposits": [
-  "2026-12-12|50000"
+  "2026-12-12|50000",
+  "2026-12-18|50000"
  ],
  "deploy_queue": [],
  "legacy_policy_seen": "sell_weak",
- "last_text": "<b>Aparna \u00b7 Thu 17 Dec 2026</b>\n\ud83d\udcdd <b>PAPER RUN \u2013 do NOT place the system's orders.</b> Just check they make sense.\nValue \u20b9146,797 \u00b7 NAV 96.97\n\n\u2705 Nothing to do today.\n\n<b>\ud83d\udcf0 Market today</b>\n\u2022 Why Stock Market is Down Today? Key Reasons Behind the Fall of Benchmarks in Today\u2019s Trade\n\u2022 Indian stock markets cheer interim US trade deal, Sensex jumps 300 points in early trade\n\n\ud83d\udca1 Losses are capped by stops and the crash rule; profits are not capped. Keep it that way.",
+ "last_text": "<b>Aparna \u00b7 Fri 18 Dec 2026</b>\n\ud83d\udcdd <b>PAPER RUN \u2013 do NOT place the system's orders.</b> Just check they make sense.\nValue \u20b9198,061 \u00b7 NAV 97.80\n\n<b>1) Tomorrow 9:15 \u2013 Kite orders (CNC)</b>\n\ud83d\udd34 SELL TBZ \u00d7 17 \u00b7 limit 537.05 <i>(Momentum: dropped from top)</i>\n\ud83d\udd34 SELL KABRAEXTRU \u00d7 12 \u00b7 limit 771.75 <i>(Momentum: dropped from top)</i>\n\ud83d\udd34 SELL STLTECH \u00d7 14 \u00b7 limit 529.15 <i>(Momentum: dropped from top)</i>\n\ud83d\udfe2 BUY CUPID \u00d7 4 \u00b7 limit 445.10 <i>(Momentum: top-up)</i>\n\ud83d\udfe2 BUY SIGMAADV \u00d7 2 \u00b7 limit 1015.60 <i>(Momentum: top-up)</i>\n\ud83d\udfe2 BUY RATNAVEER \u00d7 7 \u00b7 limit 515.80 <i>(Momentum: top-up)</i>\n\ud83d\udfe2 BUY SETL \u00d7 2 \u00b7 limit 554.65 <i>(Momentum: top-up)</i>\n\ud83d\udfe2 BUY BLISSGVS \u00d7 4 \u00b7 limit 754.75 <i>(Momentum: top-up)</i>\n\ud83d\udfe2 BUY SBC \u00d7 37 \u00b7 limit 83.40 <i>(Momentum: top-up)</i>\n\ud83d\udfe2 BUY MENONBE \u00d7 9 \u00b7 limit 397.50 <i>(Momentum: top-up)</i>\n\ud83d\udfe2 BUY ATHERENERG \u00d7 5 \u00b7 limit 2211.15 <i>(Momentum: new)</i>\n\ud83d\udfe2 BUY GREAVESCOT \u00d7 31 \u00b7 limit 381.25 <i>(Momentum: new)</i>\n\ud83d\udfe2 BUY STYLEBAAZA \u00d7 16 \u00b7 limit 700.20 <i>(Momentum: new)</i>\n\ud83d\udfe2 BUY SETFNIF50 \u00d7 75 \u00b7 limit 278.15 <i>(Nifty/Gold: Nifty/Gold \u2192 equity)</i>\n\n<b>Notes</b>\n\ud83d\udcb0 Added \u20b950,000: orders below put it to work.\n\n<i>Month-end: Nifty/Gold \u2192 equity \u00b7 split M/V/NG 60%/0%/40% \u00b7 10 momentum stocks</i>\n\n<b>\ud83d\udcf0 Market today</b>\n\u2022 S&amp;P BSE SENSEX (^BSESN) Charts, Data &amp; News - Yahoo Finance\n\u2022 India shares higher at close of trade; Nifty 50 up 0.57%\n\nTap \u2705 Done / \u274c Skipped below once handled.",
  "closed": [
   {
    "sleeve": "legacy",
