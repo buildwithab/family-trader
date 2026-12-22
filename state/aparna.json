@@ -63,6 +63,12 @@
    "nav": 97.09403437999786,
    "total": 196629.09137696173,
    "nifty": 25562.55078125
+  },
+  {
+   "date": "2026-12-22",
+   "nav": 94.56529024595484,
+   "total": 191508.02843445685,
+   "nifty": 25465.19921875
   }
  ],
  "flows": [
@@ -90,61 +96,61 @@
      "qty": 26,
      "avg": 444.3556655555139,
      "date": "2026-12-09",
-     "last": 431.70001220703125
+     "last": 402.8999938964844
     },
     "SIGMAADV": {
      "qty": 11,
      "avg": 1049.2120909090909,
      "date": "2026-12-09",
-     "last": 995.4000244140625
+     "last": 995.9000244140625
     },
     "RATNAVEER": {
      "qty": 23,
      "avg": 516.1490713043479,
      "date": "2026-12-15",
-     "last": 514.5499877929688
+     "last": 411.6499938964844
     },
     "SETL": {
      "qty": 21,
      "avg": 451.3695657142858,
      "date": "2026-12-15",
-     "last": 549.1500244140625
+     "last": 564.3499755859375
     },
     "BLISSGVS": {
      "qty": 15,
      "avg": 726.0869266666666,
      "date": "2026-12-15",
-     "last": 767.0499877929688
+     "last": 764.0
     },
     "SBC": {
      "qty": 143,
      "avg": 81.72753615325288,
      "date": "2026-12-15",
-     "last": 82.79000091552734
+     "last": 78.0199966430664
     },
     "MENONBE": {
      "qty": 30,
      "avg": 401.20586633349615,
      "date": "2026-12-17",
-     "last": 398.25
+     "last": 374.75
     },
     "ATHERENERG": {
      "qty": 5,
      "avg": 2191.0259822265625,
      "date": "2026-12-21",
-     "last": 2205.0
+     "last": 2160.0
     },
     "GREAVESCOT": {
      "qty": 31,
      "avg": 379.8552738891602,
      "date": "2026-12-21",
-     "last": 354.20001220703125
+     "last": 363.3999938964844
     },
     "STYLEBAAZA": {
      "qty": 16,
      "avg": 701.0402400000002,
      "date": "2026-12-21",
-     "last": 693.9000244140625
+     "last": 634.0499877929688
     }
    }
   },
@@ -167,7 +173,7 @@
  "vcp_pending": [],
  "vcp_exit_flags": [],
  "open_orders": [],
- "last_run": "2026-12-21",
+ "last_run": "2026-12-22",
  "legacy": {
   "ADANIENT": 1,
   "ADANIGREEN": 8,
@@ -192,7 +198,7 @@
  ],
  "deploy_queue": [],
  "legacy_policy_seen": "sell_weak",
- "last_text": "<b>Aparna \u00b7 Mon 21 Dec 2026</b>\n\ud83d\udcdd <b>PAPER RUN \u2013 do NOT place the system's orders.</b> Just check they make sense.\nValue \u20b9196,629 \u00b7 NAV 97.09\n\n\u2705 Nothing to do today.\n\n<b>\ud83d\udcf0 Market today</b>\n\u2022 Indian share benchmarks end at one-month low; public sector banks, pharma stocks drag\n\u2022 Nifty India Defence Hits Record High of 10,102; Paras Defence, HAL, BEL and BDL Shares Rally\n\n\ud83d\udca1 The crash rule is not a prediction. It is insurance against long bear markets like 2008.",
+ "last_text": "<b>Aparna \u00b7 Tue 22 Dec 2026</b>\n\ud83d\udcdd <b>PAPER RUN \u2013 do NOT place the system's orders.</b> Just check they make sense.\nValue \u20b9191,508 \u00b7 NAV 94.57\n\n\u2705 Nothing to do today.\n\n<b>\ud83d\udcf0 Market today</b>\n\u2022 Why Stock Market is Down Today? Factors Behind the Fall of Equity Benchmarks in Today\u2019s Trade\n\u2022 Sensex falls, Nifty below 25,500 as crude oil nears $90\n\n\ud83d\udca1 Diversification across momentum, breakouts and Nifty/Gold is what kept the worst falls near 30\u201340%, not 70%.",
  "closed": [
   {
    "sleeve": "legacy",
