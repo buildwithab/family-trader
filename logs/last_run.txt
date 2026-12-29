@@ -1,13 +1,6 @@
-run: 52314617306 event: schedule at Mon Dec 28 14:26:57 UTC 2026
+run: 52539167493 event: schedule at Tue Dec 29 14:18:12 UTC 2026
 tokens set: telegram=true smtp_user=true smtp_pass=true
-ERROR:yfinance:Failed to get ticker 'TCS.NS' reason: Failed to perform, curl: (28) Operation timed out after 10001 milliseconds with 0 out of 1317 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-ERROR:yfinance:HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
-WARNING:yfinance:Cookie/crumb fetch failed (Timeout), continuing without crumb
-ERROR:yfinance:$TCS.NS: possibly delisted; no price data found  (period=2y)
-ERROR:yfinance:
-1 Failed download:
-ERROR:yfinance:['TCS.NS']: possibly delisted; no price data found  (period=2y)
-INFO:tsys:data date 2026-12-28, 2634 stocks, problems: none
+INFO:tsys:data date 2026-12-29, 2633 stocks, problems: none
 INFO:tsys.notify:telegram sent to 798019505
 INFO:tsys.notify:email sent to aswinworkmail01@gmail.com
 INFO:tsys.hub:hub updated

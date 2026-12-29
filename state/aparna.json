@@ -87,6 +87,12 @@
    "nav": 91.3666844209114,
    "total": 185030.40124482062,
    "nifty": 25390.650390625
+  },
+  {
+   "date": "2026-12-29",
+   "nav": 90.533898874476,
+   "total": 183343.89324921515,
+   "nifty": 25274.849609375
   }
  ],
  "flows": [
@@ -114,43 +120,43 @@
      "qty": 26,
      "avg": 444.3556655555139,
      "date": "2026-12-09",
-     "last": 373.6499938964844
+     "last": 379.29998779296875
     },
     "SIGMAADV": {
      "qty": 11,
      "avg": 1049.2120909090909,
      "date": "2026-12-09",
-     "last": 947.0999755859375
+     "last": 922.0499877929688
     },
     "RATNAVEER": {
      "qty": 23,
      "avg": 516.1490713043479,
      "date": "2026-12-15",
-     "last": 266.8500061035156
+     "last": 240.1999969482422
     },
     "SETL": {
      "qty": 21,
      "avg": 451.3695657142858,
      "date": "2026-12-15",
-     "last": 556.9500122070312
+     "last": 557.25
     },
     "BLISSGVS": {
      "qty": 15,
      "avg": 726.0869266666666,
      "date": "2026-12-15",
-     "last": 738.25
+     "last": 741.0999755859375
     },
     "SBC": {
      "qty": 143,
      "avg": 81.72753615325288,
      "date": "2026-12-15",
-     "last": 77.05999755859375
+     "last": 78.38999938964844
     },
     "MENONBE": {
      "qty": 30,
      "avg": 401.20586633349615,
      "date": "2026-12-17",
-     "last": 372.0
+     "last": 372.79998779296875
     },
     "ATHERENERG": {
      "qty": 5,
@@ -162,13 +168,13 @@
      "qty": 31,
      "avg": 379.8552738891602,
      "date": "2026-12-21",
-     "last": 365.75
+     "last": 354.45001220703125
     },
     "STYLEBAAZA": {
      "qty": 16,
      "avg": 701.0402400000002,
      "date": "2026-12-21",
-     "last": 630.4000244140625
+     "last": 567.7000122070312
     }
    }
   },
@@ -183,7 +189,7 @@
      "qty": 285,
      "avg": 280.1654447017544,
      "date": "2026-12-09",
-     "last": 272.8699951171875
+     "last": 273.3800048828125
     }
    }
   }
@@ -191,7 +197,7 @@
  "vcp_pending": [],
  "vcp_exit_flags": [],
  "open_orders": [],
- "last_run": "2026-12-28",
+ "last_run": "2026-12-29",
  "legacy": {
   "ADANIENT": 1,
   "ADANIGREEN": 8,
@@ -216,7 +222,7 @@
  ],
  "deploy_queue": [],
  "legacy_policy_seen": "sell_weak",
- "last_text": "<b>Aparna \u00b7 Mon 28 Dec 2026</b>\n\ud83d\udcdd <b>PAPER RUN \u2013 do NOT place the system's orders.</b> Just check they make sense.\nValue \u20b9185,030 \u00b7 NAV 91.37\n\n\u2705 Nothing to do today.\n\n<b>\ud83d\udcf0 Market today</b>\n\u2022 India Nifty Looks to Beat Odds for 11th Straight Year of Gains\n\u2022 Closing Bell, 28 December 2026: BSE Sensex and Nifty 50 Finish Higher After Recovering From Early Losses\n\n\ud83d\udca1 Every strategy has years it lags the Nifty. Momentum lagged in 2018\u201319 and 2025, and then caught up.",
+ "last_text": "<b>Aparna \u00b7 Tue 29 Dec 2026</b>\n\ud83d\udcdd <b>PAPER RUN \u2013 do NOT place the system's orders.</b> Just check they make sense.\nValue \u20b9183,344 \u00b7 NAV 90.53\n\n\u2705 Nothing to do today.\n\n<b>\ud83d\udcf0 Market today</b>\n\u2022 Closing Bell, 29 December 2026: Sensex Falls 337 Points, Nifty Ends Lower as Selling Hits Banking and IT Stocks\n\u2022 Sensex falls 337 points, Nifty ends below 25,300 as crude prices, US yields weigh\n\n\ud83d\udca1 Costs and taxes are already in every number we tested. Extra trades outside the system only add to them.",
  "closed": [
   {
    "sleeve": "legacy",
