@@ -93,6 +93,12 @@
    "nav": 90.533898874476,
    "total": 183343.89324921515,
    "nifty": 25274.849609375
+  },
+  {
+   "date": "2026-12-30",
+   "nav": 86.70900407697656,
+   "total": 175597.9427029505,
+   "nifty": 25078.650390625
   }
  ],
  "flows": [
@@ -120,61 +126,61 @@
      "qty": 26,
      "avg": 444.3556655555139,
      "date": "2026-12-09",
-     "last": 379.29998779296875
+     "last": 292.04998779296875
     },
     "SIGMAADV": {
      "qty": 11,
      "avg": 1049.2120909090909,
      "date": "2026-12-09",
-     "last": 922.0499877929688
+     "last": 931.6500244140625
     },
     "RATNAVEER": {
      "qty": 23,
      "avg": 516.1490713043479,
      "date": "2026-12-15",
-     "last": 240.1999969482422
+     "last": 228.1999969482422
     },
     "SETL": {
      "qty": 21,
      "avg": 451.3695657142858,
      "date": "2026-12-15",
-     "last": 557.25
+     "last": 529.4000244140625
     },
     "BLISSGVS": {
      "qty": 15,
      "avg": 726.0869266666666,
      "date": "2026-12-15",
-     "last": 741.0999755859375
+     "last": 704.0499877929688
     },
     "SBC": {
      "qty": 143,
      "avg": 81.72753615325288,
      "date": "2026-12-15",
-     "last": 78.38999938964844
+     "last": 65.19000244140625
     },
     "MENONBE": {
      "qty": 30,
      "avg": 401.20586633349615,
      "date": "2026-12-17",
-     "last": 372.79998779296875
+     "last": 352.20001220703125
     },
     "ATHERENERG": {
      "qty": 5,
      "avg": 2191.0259822265625,
      "date": "2026-12-21",
-     "last": 2160.0
+     "last": 2100.0
     },
     "GREAVESCOT": {
      "qty": 31,
      "avg": 379.8552738891602,
      "date": "2026-12-21",
-     "last": 354.45001220703125
+     "last": 354.0
     },
     "STYLEBAAZA": {
      "qty": 16,
      "avg": 701.0402400000002,
      "date": "2026-12-21",
-     "last": 567.7000122070312
+     "last": 510.95001220703125
     }
    }
   },
@@ -189,7 +195,7 @@
      "qty": 285,
      "avg": 280.1654447017544,
      "date": "2026-12-09",
-     "last": 273.3800048828125
+     "last": 271.8399963378906
     }
    }
   }
@@ -197,7 +203,7 @@
  "vcp_pending": [],
  "vcp_exit_flags": [],
  "open_orders": [],
- "last_run": "2026-12-29",
+ "last_run": "2026-12-30",
  "legacy": {
   "ADANIENT": 1,
   "ADANIGREEN": 8,
@@ -222,7 +228,7 @@
  ],
  "deploy_queue": [],
  "legacy_policy_seen": "sell_weak",
- "last_text": "<b>Aparna \u00b7 Tue 29 Dec 2026</b>\n\ud83d\udcdd <b>PAPER RUN \u2013 do NOT place the system's orders.</b> Just check they make sense.\nValue \u20b9183,344 \u00b7 NAV 90.53\n\n\u2705 Nothing to do today.\n\n<b>\ud83d\udcf0 Market today</b>\n\u2022 Closing Bell, 29 December 2026: Sensex Falls 337 Points, Nifty Ends Lower as Selling Hits Banking and IT Stocks\n\u2022 Sensex falls 337 points, Nifty ends below 25,300 as crude prices, US yields weigh\n\n\ud83d\udca1 Costs and taxes are already in every number we tested. Extra trades outside the system only add to them.",
+ "last_text": "<b>Aparna \u00b7 Wed 30 Dec 2026</b>\n\ud83d\udcdd <b>PAPER RUN \u2013 do NOT place the system's orders.</b> Just check they make sense.\nValue \u20b9175,598 \u00b7 NAV 86.71\n\n\u2705 Nothing to do today.\n\n<b>\ud83d\udcf0 Market today</b>\n\u2022 Why Is the Stock Market Up Today? Sensex Jumps Over 700 Points, Nifty Crosses 25,450 as Four Factors Lift Sentiment\n\u2022 Indian stock markets fall due to rising tensions in the Middle East\n\n\ud83d\udca1 The system wins through a few big winners a year. Skipping signals after a bad month is how most people miss them.",
  "closed": [
   {
    "sleeve": "legacy",
