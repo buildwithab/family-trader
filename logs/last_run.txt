@@ -1,6 +1,13 @@
-run: 52768252365 event: schedule at Wed Dec 30 14:20:33 UTC 2026
+run: 52980357880 event: schedule at Thu Dec 31 14:20:58 UTC 2026
 tokens set: telegram=true smtp_user=true smtp_pass=true
-INFO:tsys:data date 2026-12-30, 2636 stocks, problems: none
+ERROR:yfinance:
+1 Failed download:
+ERROR:yfinance:['AFIL.NS']: OperationalError('database is locked')
+ERROR:yfinance:$TITANSEC.NS: No data found, symbol may be delisted
+ERROR:yfinance:
+1 Failed download:
+ERROR:yfinance:['TITANSEC.NS']: No data found, symbol may be delisted
+INFO:tsys:data date 2026-12-31, 2635 stocks, problems: none
 INFO:tsys.notify:telegram sent to 798019505
 INFO:tsys.notify:email sent to aswinworkmail01@gmail.com
 INFO:tsys.hub:hub updated

@@ -1,9 +1,9 @@
 {
  "units": 2025.1408094488334,
  "crash_mode": false,
- "last_monthly": "2026-11",
- "last_annual": null,
- "dual_choice": "equity",
+ "last_monthly": "2026-12",
+ "last_annual": "2026",
+ "dual_choice": "cash",
  "nav": [
   {
    "date": "2026-12-08",
@@ -99,6 +99,12 @@
    "nav": 86.70900407697656,
    "total": 175597.9427029505,
    "nifty": 25078.650390625
+  },
+  {
+   "date": "2026-12-31",
+   "nav": 84.34299136262733,
+   "total": 170806.43379944708,
+   "nifty": 25309.900390625
   }
  ],
  "flows": [
@@ -120,67 +126,67 @@
  ],
  "sleeves": {
   "momentum": {
-   "cash": 3595.334797296018,
+   "cash": 12570.799801457804,
    "positions": {
     "CUPID": {
      "qty": 26,
      "avg": 444.3556655555139,
      "date": "2026-12-09",
-     "last": 292.04998779296875
+     "last": 198.14999389648438
     },
     "SIGMAADV": {
      "qty": 11,
      "avg": 1049.2120909090909,
      "date": "2026-12-09",
-     "last": 931.6500244140625
+     "last": 925.4500122070312
     },
     "RATNAVEER": {
      "qty": 23,
      "avg": 516.1490713043479,
      "date": "2026-12-15",
-     "last": 228.1999969482422
+     "last": 216.8000030517578
     },
     "SETL": {
      "qty": 21,
      "avg": 451.3695657142858,
      "date": "2026-12-15",
-     "last": 529.4000244140625
+     "last": 502.95001220703125
     },
     "BLISSGVS": {
      "qty": 15,
      "avg": 726.0869266666666,
      "date": "2026-12-15",
-     "last": 704.0499877929688
+     "last": 715.9500122070312
     },
     "SBC": {
      "qty": 143,
      "avg": 81.72753615325288,
      "date": "2026-12-15",
-     "last": 65.19000244140625
+     "last": 58.81999969482422
     },
     "MENONBE": {
      "qty": 30,
      "avg": 401.20586633349615,
      "date": "2026-12-17",
-     "last": 352.20001220703125
+     "last": 360.5
     },
     "ATHERENERG": {
      "qty": 5,
      "avg": 2191.0259822265625,
      "date": "2026-12-21",
-     "last": 2100.0
+     "last": 2097.699951171875
     },
     "GREAVESCOT": {
      "qty": 31,
      "avg": 379.8552738891602,
      "date": "2026-12-21",
-     "last": 354.0
+     "last": 361.95001220703125
     },
     "STYLEBAAZA": {
      "qty": 16,
      "avg": 701.0402400000002,
      "date": "2026-12-21",
-     "last": 510.95001220703125
+     "last": 459.8999938964844
     }
    }
   },
@@ -189,21 +195,110 @@
    "positions": {}
   },
   "dual": {
-   "cash": 222.63782813984653,
+   "cash": -8752.827176021954,
    "positions": {
     "SETFNIF50": {
      "qty": 285,
      "avg": 280.1654447017544,
      "date": "2026-12-09",
-     "last": 271.8399963378906
+     "last": 270.44000244140625
     }
    }
   }
  },
  "vcp_pending": [],
  "vcp_exit_flags": [],
- "open_orders": [],
- "last_run": "2026-12-30",
+ "open_orders": [
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "BUY",
+   "sym": "CUPID",
+   "qty": 21,
+   "price": 199.15,
+   "stop": null,
+   "stop_ref": null,
+   "note": "top-up"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "BUY",
+   "sym": "RATNAVEER",
+   "qty": 20,
+   "price": 217.9,
+   "stop": null,
+   "stop_ref": null,
+   "note": "top-up"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "BUY",
+   "sym": "SBC",
+   "qty": 26,
+   "price": 59.15,
+   "stop": null,
+   "stop_ref": null,
+   "note": "top-up"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "momentum",
+   "kind": "BUY",
+   "sym": "STYLEBAAZA",
+   "qty": 5,
+   "price": 462.2,
+   "stop": null,
+   "stop_ref": null,
+   "note": "top-up"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "dual",
+   "kind": "SELL",
+   "sym": "SETFNIF50",
+   "qty": 285,
+   "price": 269.05,
+   "stop": null,
+   "stop_ref": null,
+   "note": "switch to cash"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "dual",
+   "kind": "BUY",
+   "sym": "LIQUIDBEES",
+   "qty": 67,
+   "price": 1005.0,
+   "stop": null,
+   "stop_ref": null,
+   "note": "Nifty/Gold \u2192 cash"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "legacy",
+   "kind": "SELL",
+   "sym": "ADANIENT",
+   "qty": 1,
+   "price": 2237.25,
+   "stop": null,
+   "stop_ref": null,
+   "note": "weak old holding"
+  },
+  {
+   "member": "aparna",
+   "sleeve": "legacy",
+   "kind": "SELL",
+   "sym": "ADANIGREEN",
+   "qty": 8,
+   "price": 1056.05,
+   "stop": null,
+   "stop_ref": null,
+   "note": "weak old holding"
+  }
+ ],
+ "last_run": "2026-12-31",
  "legacy": {
   "ADANIENT": 1,
   "ADANIGREEN": 8,
@@ -228,7 +323,7 @@
  ],
  "deploy_queue": [],
  "legacy_policy_seen": "sell_weak",
- "last_text": "<b>Aparna \u00b7 Wed 30 Dec 2026</b>\n\ud83d\udcdd <b>PAPER RUN \u2013 do NOT place the system's orders.</b> Just check they make sense.\nValue \u20b9175,598 \u00b7 NAV 86.71\n\n\u2705 Nothing to do today.\n\n<b>\ud83d\udcf0 Market today</b>\n\u2022 Why Is the Stock Market Up Today? Sensex Jumps Over 700 Points, Nifty Crosses 25,450 as Four Factors Lift Sentiment\n\u2022 Indian stock markets fall due to rising tensions in the Middle East\n\n\ud83d\udca1 The system wins through a few big winners a year. Skipping signals after a bad month is how most people miss them.",
+ "last_text": "<b>Aparna \u00b7 Thu 31 Dec 2026</b>\n\ud83d\udcdd <b>PAPER RUN \u2013 do NOT place the system's orders.</b> Just check they make sense. (The <b>old holdings</b> sells below ARE real.)\nValue \u20b9170,806 \u00b7 NAV 84.34\n\n<b>\ud83e\uddf9 Old holdings \u2013 sell tomorrow 9:15 (real orders)</b>\n\ud83d\udd34 SELL ADANIENT \u00d7 1 \u00b7 limit 2237.25 <i>(weak: bottom 40% strength and below its 200-day avg)</i>\n\ud83d\udd34 SELL ADANIGREEN \u00d7 8 \u00b7 limit 1056.05 <i>(weak: bottom 40% strength and below its 200-day avg)</i>\n\n<b>1) Tomorrow 9:15 \u2013 Kite orders (CNC)</b>\n\ud83d\udd34 SELL SETFNIF50 \u00d7 285 \u00b7 limit 269.05 <i>(Nifty/Gold: switch to cash)</i>\n\ud83d\udfe2 BUY CUPID \u00d7 21 \u00b7 limit 199.15 <i>(Momentum: top-up)</i>\n\ud83d\udfe2 BUY RATNAVEER \u00d7 20 \u00b7 limit 217.90 <i>(Momentum: top-up)</i>\n\ud83d\udfe2 BUY SBC \u00d7 26 \u00b7 limit 59.15 <i>(Momentum: top-up)</i>\n\ud83d\udfe2 BUY STYLEBAAZA \u00d7 5 \u00b7 limit 462.20 <i>(Momentum: top-up)</i>\n\ud83d\udfe2 BUY LIQUIDBEES \u00d7 67 \u00b7 limit 1005.00 <i>(Nifty/Gold: Nifty/Gold \u2192 cash)</i>\n\n<b>Notes</b>\n\ud83c\udf27 Down 16% from the peak. In 18 years of backtests this mix fell 15%+ nine times, as deep as \u221248% (2008, 2022). Every fall recovered \u2013 in 3 months to 2\u00bd years. The plan&#x27;s only job now: keep following the rules. Don&#x27;t stop, don&#x27;t add new rules.\n\n<i>Month-end: Nifty/Gold \u2192 cash \u00b7 split M/V/NG 60%/0%/40% \u00b7 10 momentum stocks</i>\n\n<b>\ud83d\udcca Report card \u2013 December 2026</b>\nMonth: -15.7% (Nifty -2.4%)\nThis year: -15.7% (Nifty -2.4%)\nSince start (2026-12-08): -15.7% (Nifty -2.4%)\nBooked this month: \u20b9-3,230 on 4 sales\nBest: SETL +11.4%, BLISSGVS -1.4%, SETFNIF50 -3.5%\nWeakest: RATNAVEER -58.0%, CUPID -55.4%, STYLEBAAZA -34.4%\n<i>Judge it over 2\u20133 years, not months: momentum has long flat and losing stretches.</i>\n\n<b>Old holdings check (outside the system)</b>\n3 strong \u00b7 9 ok \u00b7 2 weak\nStrong (would qualify for momentum): ADANIPORTS, ITCHOTELS, PAYTM\n\n<b>\ud83d\udcf0 Market today</b>\n\u2022 Stock Market Holiday 2027: Will NSE and BSE Remain Open on 1 January? Check the Full Trading Calendar\n\u2022 Sensex, Nifty end 2026 in red after first annual fall in 11 years: What drove markets and what lies ahead\n\nTap \u2705 Done / \u274c Skipped below once handled.",
  "closed": [
   {
    "sleeve": "legacy",
@@ -321,6 +416,20 @@
    "reason": "dropped from top"
   }
  ],
- "dd_step": 0,
- "last_momentum": "2026-12"
+ "dd_step": 15,
+ "last_momentum": "2026-12",
+ "reports": [
+  {
+   "month": "2026-12",
+   "ret": -0.1565700863737267,
+   "nifty": -0.024115704170955765,
+   "ytd": -0.1565700863737267,
+   "nifty_ytd": -0.024115704170955765,
+   "since": -0.1565700863737267,
+   "nifty_since": -0.024115704170955765,
+   "start": "2026-12-08",
+   "realised": -3229.8720486816437,
+   "trades": 4
+  }
+ ]
 }
