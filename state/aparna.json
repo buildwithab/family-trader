@@ -105,6 +105,12 @@
    "nav": 84.34299136262733,
    "total": 170806.43379944708,
    "nifty": 25309.900390625
+  },
+  {
+   "date": "2027-01-01",
+   "nav": 83.29388227928935,
+   "total": 168681.84018121587,
+   "nifty": 25275.5
   }
  ],
  "flows": [
@@ -126,67 +132,67 @@
  ],
  "sleeves": {
   "momentum": {
-   "cash": 12570.799801457804,
+   "cash": 969.9052949075108,
    "positions": {
     "CUPID": {
-     "qty": 26,
-     "avg": 444.3556655555139,
+     "qty": 47,
+     "avg": 325.5932211797187,
      "date": "2026-12-09",
-     "last": 198.14999389648438
+     "last": 210.2100067138672
     },
     "SIGMAADV": {
      "qty": 11,
      "avg": 1049.2120909090909,
      "date": "2026-12-09",
-     "last": 925.4500122070312
+     "last": 921.9500122070312
     },
     "RATNAVEER": {
-     "qty": 23,
-     "avg": 516.1490713043479,
+     "qty": 43,
+     "avg": 371.9900421962437,
      "date": "2026-12-15",
-     "last": 216.8000030517578
+     "last": 205.9600067138672
     },
     "SETL": {
      "qty": 21,
      "avg": 451.3695657142858,
      "date": "2026-12-15",
-     "last": 502.95001220703125
+     "last": 527.25
     },
     "BLISSGVS": {
      "qty": 15,
      "avg": 726.0869266666666,
      "date": "2026-12-15",
-     "last": 715.9500122070312
+     "last": 687.0999755859375
     },
     "SBC": {
-     "qty": 143,
-     "avg": 81.72753615325288,
+     "qty": 169,
+     "avg": 78.26498905275244,
      "date": "2026-12-15",
-     "last": 58.81999969482422
+     "last": 47.060001373291016
     },
     "MENONBE": {
      "qty": 30,
      "avg": 401.20586633349615,
      "date": "2026-12-17",
-     "last": 360.5
+     "last": 371.75
     },
     "ATHERENERG": {
      "qty": 5,
      "avg": 2191.0259822265625,
      "date": "2026-12-21",
-     "last": 2097.699951171875
+     "last": 2104.0
     },
     "GREAVESCOT": {
      "qty": 31,
      "avg": 379.8552738891602,
      "date": "2026-12-21",
-     "last": 361.95001220703125
+     "last": 362.54998779296875
     },
     "STYLEBAAZA": {
-     "qty": 16,
-     "avg": 701.0402400000002,
+     "qty": 21,
+     "avg": 638.2864571956381,
      "date": "2026-12-21",
-     "last": 459.8999938964844
+     "last": 436.95001220703125
     }
    }
   },
@@ -195,113 +201,22 @@
    "positions": {}
   },
   "dual": {
-   "cash": -8752.827176021954,
+   "cash": 414.94440397803555,
    "positions": {
-    "SETFNIF50": {
-     "qty": 285,
-     "avg": 280.1654447017544,
-     "date": "2026-12-09",
-     "last": 270.44000244140625
+    "LIQUIDBEES": {
+     "qty": 67,
+     "avg": 1006.2060000000001,
+     "date": "2027-01-01",
+     "last": 1000.0
     }
    }
   }
  },
  "vcp_pending": [],
  "vcp_exit_flags": [],
- "open_orders": [
-  {
-   "member": "aparna",
-   "sleeve": "momentum",
-   "kind": "BUY",
-   "sym": "CUPID",
-   "qty": 21,
-   "price": 199.15,
-   "stop": null,
-   "stop_ref": null,
-   "note": "top-up"
-  },
-  {
-   "member": "aparna",
-   "sleeve": "momentum",
-   "kind": "BUY",
-   "sym": "RATNAVEER",
-   "qty": 20,
-   "price": 217.9,
-   "stop": null,
-   "stop_ref": null,
-   "note": "top-up"
-  },
-  {
-   "member": "aparna",
-   "sleeve": "momentum",
-   "kind": "BUY",
-   "sym": "SBC",
-   "qty": 26,
-   "price": 59.15,
-   "stop": null,
-   "stop_ref": null,
-   "note": "top-up"
-  },
-  {
-   "member": "aparna",
-   "sleeve": "momentum",
-   "kind": "BUY",
-   "sym": "STYLEBAAZA",
-   "qty": 5,
-   "price": 462.2,
-   "stop": null,
-   "stop_ref": null,
-   "note": "top-up"
-  },
-  {
-   "member": "aparna",
-   "sleeve": "dual",
-   "kind": "SELL",
-   "sym": "SETFNIF50",
-   "qty": 285,
-   "price": 269.05,
-   "stop": null,
-   "stop_ref": null,
-   "note": "switch to cash"
-  },
-  {
-   "member": "aparna",
-   "sleeve": "dual",
-   "kind": "BUY",
-   "sym": "LIQUIDBEES",
-   "qty": 67,
-   "price": 1005.0,
-   "stop": null,
-   "stop_ref": null,
-   "note": "Nifty/Gold \u2192 cash"
-  },
-  {
-   "member": "aparna",
-   "sleeve": "legacy",
-   "kind": "SELL",
-   "sym": "ADANIENT",
-   "qty": 1,
-   "price": 2237.25,
-   "stop": null,
-   "stop_ref": null,
-   "note": "weak old holding"
-  },
-  {
-   "member": "aparna",
-   "sleeve": "legacy",
-   "kind": "SELL",
-   "sym": "ADANIGREEN",
-   "qty": 8,
-   "price": 1056.05,
-   "stop": null,
-   "stop_ref": null,
-   "note": "weak old holding"
-  }
- ],
- "last_run": "2026-12-31",
+ "open_orders": [],
+ "last_run": "2027-01-01",
  "legacy": {
-  "ADANIENT": 1,
-  "ADANIGREEN": 8,
   "ADANIPORTS": 1,
   "ASIANPAINT": 5,
   "AXISBANK": 1,
@@ -323,7 +238,7 @@
  ],
  "deploy_queue": [],
  "legacy_policy_seen": "sell_weak",
- "last_text": "<b>Aparna \u00b7 Thu 31 Dec 2026</b>\n\ud83d\udcdd <b>PAPER RUN \u2013 do NOT place the system's orders.</b> Just check they make sense. (The <b>old holdings</b> sells below ARE real.)\nValue \u20b9170,806 \u00b7 NAV 84.34\n\n<b>\ud83e\uddf9 Old holdings \u2013 sell tomorrow 9:15 (real orders)</b>\n\ud83d\udd34 SELL ADANIENT \u00d7 1 \u00b7 limit 2237.25 <i>(weak: bottom 40% strength and below its 200-day avg)</i>\n\ud83d\udd34 SELL ADANIGREEN \u00d7 8 \u00b7 limit 1056.05 <i>(weak: bottom 40% strength and below its 200-day avg)</i>\n\n<b>1) Tomorrow 9:15 \u2013 Kite orders (CNC)</b>\n\ud83d\udd34 SELL SETFNIF50 \u00d7 285 \u00b7 limit 269.05 <i>(Nifty/Gold: switch to cash)</i>\n\ud83d\udfe2 BUY CUPID \u00d7 21 \u00b7 limit 199.15 <i>(Momentum: top-up)</i>\n\ud83d\udfe2 BUY RATNAVEER \u00d7 20 \u00b7 limit 217.90 <i>(Momentum: top-up)</i>\n\ud83d\udfe2 BUY SBC \u00d7 26 \u00b7 limit 59.15 <i>(Momentum: top-up)</i>\n\ud83d\udfe2 BUY STYLEBAAZA \u00d7 5 \u00b7 limit 462.20 <i>(Momentum: top-up)</i>\n\ud83d\udfe2 BUY LIQUIDBEES \u00d7 67 \u00b7 limit 1005.00 <i>(Nifty/Gold: Nifty/Gold \u2192 cash)</i>\n\n<b>Notes</b>\n\ud83c\udf27 Down 16% from the peak. In 18 years of backtests this mix fell 15%+ nine times, as deep as \u221248% (2008, 2022). Every fall recovered \u2013 in 3 months to 2\u00bd years. The plan&#x27;s only job now: keep following the rules. Don&#x27;t stop, don&#x27;t add new rules.\n\n<i>Month-end: Nifty/Gold \u2192 cash \u00b7 split M/V/NG 60%/0%/40% \u00b7 10 momentum stocks</i>\n\n<b>\ud83d\udcca Report card \u2013 December 2026</b>\nMonth: -15.7% (Nifty -2.4%)\nThis year: -15.7% (Nifty -2.4%)\nSince start (2026-12-08): -15.7% (Nifty -2.4%)\nBooked this month: \u20b9-3,230 on 4 sales\nBest: SETL +11.4%, BLISSGVS -1.4%, SETFNIF50 -3.5%\nWeakest: RATNAVEER -58.0%, CUPID -55.4%, STYLEBAAZA -34.4%\n<i>Judge it over 2\u20133 years, not months: momentum has long flat and losing stretches.</i>\n\n<b>Old holdings check (outside the system)</b>\n3 strong \u00b7 9 ok \u00b7 2 weak\nStrong (would qualify for momentum): ADANIPORTS, ITCHOTELS, PAYTM\n\n<b>\ud83d\udcf0 Market today</b>\n\u2022 Stock Market Holiday 2027: Will NSE and BSE Remain Open on 1 January? Check the Full Trading Calendar\n\u2022 Sensex, Nifty end 2026 in red after first annual fall in 11 years: What drove markets and what lies ahead\n\nTap \u2705 Done / \u274c Skipped below once handled.",
+ "last_text": "<b>Aparna \u00b7 Fri 01 Jan 2027</b>\n\ud83d\udcdd <b>PAPER RUN \u2013 do NOT place the system's orders.</b> Just check they make sense.\nValue \u20b9168,682 \u00b7 NAV 83.29\n\n\u2705 Nothing to do today.\n\n<b>Notes</b>\n\ud83e\uddf9 Old holding ADANIENT sold (~\u20b92,229). Leave the cash in the account: it&#x27;s part of the \u20b91L start.\n\ud83e\uddf9 Old holding ADANIGREEN sold (~\u20b98,424). Leave the cash in the account: it&#x27;s part of the \u20b91L start.\n\n<b>\ud83d\udcf0 Market today</b>\n\u2022 Share Market Today: Benchmarks Finish in the Red as BSE Sensex Drops a Little Over 94 Points; Nifty 50 Sheds More Than 34 Points\n\u2022 Sensex, Nifty open higher amid continued FII inflows; global rate concerns cap gains\n\n\ud83d\udca1 Losses are capped by stops and the crash rule; profits are not capped. Keep it that way.",
  "closed": [
   {
    "sleeve": "legacy",
@@ -414,6 +329,33 @@
    "avg": 533.139,
    "date": "2026-12-21",
    "reason": "dropped from top"
+  },
+  {
+   "sleeve": "dual",
+   "sym": "SETFNIF50",
+   "qty": 285,
+   "exit": 269.05,
+   "avg": 280.1654447017544,
+   "date": "2027-01-01",
+   "reason": "switch to cash"
+  },
+  {
+   "sleeve": "legacy",
+   "sym": "ADANIENT",
+   "qty": 1,
+   "exit": 2246.800048828125,
+   "avg": null,
+   "date": "2027-01-01",
+   "reason": "weak old holding"
+  },
+  {
+   "sleeve": "legacy",
+   "sym": "ADANIGREEN",
+   "qty": 8,
+   "exit": 1056.05,
+   "avg": null,
+   "date": "2027-01-01",
+   "reason": "weak old holding"
   }
  ],
  "dd_step": 15,
